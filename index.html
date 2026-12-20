@@ -113,6 +113,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visibl
 .mode ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:7px;font-weight:700}
 .mode li{display:flex;gap:9px;align-items:center}
 .mode li svg{flex:none}
+.mode.boost{background:linear-gradient(135deg,#6d28d9,#7c3aed 55%,#db2777);margin:0 0 18px}
+.mode.boost .bigbtn{background:#fff;color:#6d28d9}
+.boostchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.boostchips span{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font-weight:800}
+.modebadge{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:900;font-size:.85rem;margin-left:8px;vertical-align:middle}
+.modebadge.exam{background:var(--coral-bg);color:var(--coral)}
+.modebadge.practice{background:var(--teal-bg);color:var(--teal)}
+.lbgroup{margin:22px 0 4px;font-size:1.25rem}
 .mode .done-badge{display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);
   padding:6px 14px;border-radius:999px;font-weight:900;margin-bottom:14px}
 .bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 28px;
@@ -514,9 +522,9 @@ textarea.scorepreview{min-height:230px}
   </header>
   <main id="app" aria-live="polite"></main>
   <audio id="player" preload="none"></audio>
-  <p class="note">同一台裝置、同一個瀏覽器輸入或點選過名字後，下次打開會自動記住上次名字並載入該名字進度，不用每次再打；要換人再點其他名字或輸入新名字。還沒選名字不能開始練習／考試，避免成績存成無名紀錄找不到。交卷時會立刻保存完整結果並檢查是否真的寫入這台裝置，保存失敗會跳警告提醒先複製分數卡、不要關頁。有上傳過成績的名字，換瀏覽器或換裝置點選／輸入同名字，就能帶回之前各週成績、星星、連續週數和錯字；還沒上傳的成績只存在作答那台裝置的那個瀏覽器（Safari 分頁、主畫面圖示、LINE／Muse 內建瀏覽器是分開儲存，彼此看不到），換裝置要先上傳分數卡才帶得回來。練習與考試次數依名字＋週次分別記錄。週六練習不限次數；週日考試以該週第一次成績計入排行榜，重考只作練習、標明「重考（不計排名）」，不會覆蓋第一次成績，次數照樣記錄顯示。考完按「📤 上傳分數」一鍵複製分數卡，再貼到家長另外傳的上傳表單連結送出（不用登入），助理約每 30 分鐘檢查並更新公開排行榜與已上傳成績（不是即時同步）。口說錄音只保存在原本練習的那台裝置，不跨裝置同步。</p>
+  <p class="note">同一台裝置、同一個瀏覽器輸入或點選過名字後，下次打開會自動記住上次名字並載入該名字進度，不用每次再打；要換人再點其他名字或輸入新名字。還沒選名字不能開始練習／考試，避免成績存成無名紀錄找不到。交卷時會立刻保存完整結果並檢查是否真的寫入這台裝置，保存失敗會跳警告提醒先複製分數卡、不要關頁。有上傳過成績的名字，換瀏覽器或換裝置點選／輸入同名字，就能帶回之前各週成績、星星、連續週數和錯字；還沒上傳的成績只存在作答那台裝置的那個瀏覽器（Safari 分頁、主畫面圖示、LINE／Muse 內建瀏覽器是分開儲存，彼此看不到），換裝置要先上傳分數卡才帶得回來。練習與考試次數依名字＋週次分別記錄。「加強上週」依最近一週成績自動組錯字＋最弱技能複習，不計排行榜、不算考試次數，錯字連續答對兩次才從錯字本畢業；新一週週六練習前會先暖身複習上週，週日考試會混入上週錯題同類型題確認學會（不計入考試分數）。週六練習不限次數；週日考試以該週第一次成績計入排行榜，重考只作練習、標明「重考（不計排名）」，不會覆蓋第一次成績，次數照樣記錄顯示。考完按「📤 上傳分數」一鍵複製分數卡，再貼到家長另外傳的上傳表單連結送出（不用登入），助理約每 30 分鐘檢查並更新公開排行榜與已上傳成績（不是即時同步）。口說錄音只保存在原本練習的那台裝置，不跨裝置同步。專業發音評測每月只用到免費額度 5 小時的 80%（4 小時），本機累計秒數，達上限自動退回免費辨識評分。</p>
   <!-- 版本時間：每次更新頁面都要改成當下時間，家長重新整理後看這裡確認是不是最新版 -->
-  <p class="note" id="pageVersion" style="font-weight:900;margin-top:8px">版本：2026-12-20 20:20 更新</p>
+  <p class="note" id="pageVersion" style="font-weight:900;margin-top:8px">版本：2026-12-20 20:44 更新</p>
 </div>
 <div id="overlay"></div>
 <script>
@@ -1230,7 +1238,7 @@ try{storageCheck.inIframe=window.self!==window.top}catch(e){storageCheck.inIfram
   }catch(e){storageCheck.available=false;storageAvailable=false}
 })();
 var WRITING_SCORE_NOTE="寫作評分說明：本頁寫作分數是練習用簡化評分（拼字＋關鍵字＋長度／自檢），不是 ETS 正式多益普及寫作 15–50 分評分。";
-var UPLOADED_HISTORY={updatedAt:"2026-12-19 11:08",entries:[
+var UPLOADED_HISTORY={updatedAt:"2026-12-20",entries:[
   {name:"Ben",week:1,mode:"practice",date:"2026-12-14",total:77,
    listening:25,listeningMax:25,speaking:20,speakingMax:20,
    reading:18,readingMax:35,writing:17,writingMax:20,
@@ -1242,7 +1250,20 @@ var UPLOADED_HISTORY={updatedAt:"2026-12-19 11:08",entries:[
    stars:3,streakWeeks:1,wrongCount:3,
    wrongWords:[{word:"goes",zh:"去（he／she／it 用 goes）"},
      {word:"more interesting",zh:"更有趣的"},{word:"practice",zh:"練習"}],
-   attempts:{practice:1,exam:0},attemptNumber:1,isRetake:false,ranked:true}
+   attempts:{practice:1,exam:0},attemptNumber:1,isRetake:false,ranked:true},
+  {name:"Luna",week:1,mode:"exam",date:"2026-12-20",total:43,
+   listening:10,listeningMax:30,speaking:11,speakingMax:15,
+   reading:8,readingMax:40,writing:14,writingMax:15,
+   readingComp:{ok:1,total:3},grammarComp:{ok:0,total:2},
+   speakingSelfScore:0.75,speakingRecorded:false,
+   stars:1,streakWeeks:1,wrongCount:6,
+   wrongWords:[{word:"Ask the teacher for help",zh:"向老師求助"},
+     {word:"The art club",zh:"美術社"},
+     {word:"Students learn from a school garden.",zh:"學生從學校菜園中學習。"},
+     {word:"did",zh:"做了（過去式）"},
+     {word:"in",zh:"在……裡面／對……有興趣（interested in）"},
+     {word:"Sign up in the music room",zh:"在音樂教室報名"}],
+   attempts:{practice:1,exam:1},attemptNumber:1,isRetake:false,ranked:true}
 ]};
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -1336,10 +1357,13 @@ function canonicalUploadedName(name){
    次成績，只把考試次數累計上去顯示；練習取最新一筆。只有重考、
    沒有第一次成績的人不進名次，標明重考不計排名列在後面。 */
 var PUBLIC_LEADERBOARD=(function(){
+  /* 練習與考試分開列：同一人週六練習和週日考試各占一列，
+     練習分數不會被考試分數覆蓋消失。考試同週以第一次為準，
+     重考只累計次數；練習同週取最新一次。 */
   var byKey={};
   UPLOADED_HISTORY.entries.forEach(function(e){
     var key=normalizeNameKey(e.name);
-    if(!byKey[key])byKey[key]={candidate:null,retakeOnly:null,attemptsByWeek:{}};
+    if(!byKey[key])byKey[key]={practice:null,exam:null,retakeOnly:null,attemptsByWeek:{}};
     var person=byKey[key],wk=String(e.week);
     person.attemptsByWeek[wk]=mergeAttemptsMax(
       person.attemptsByWeek[wk],entryAttempts(e));
@@ -1350,27 +1374,35 @@ var PUBLIC_LEADERBOARD=(function(){
         person.retakeOnly=e;
       return;
     }
-    var cur=person.candidate,better=false;
+    var slot=e.mode==="exam"?"exam":"practice",cur=person[slot],better=false;
     if(!cur)better=true;
     else if(e.week>cur.week)better=true;
-    else if(e.week===cur.week&&modeRank(e.mode)>modeRank(cur.mode))better=true;
-    else if(e.week===cur.week&&e.mode===cur.mode){
-      /* 考試同週取最早的第一次；練習同週取最新一次 */
-      better=e.mode==="exam"?String(e.date)<String(cur.date):
+    else if(e.week===cur.week){
+      better=slot==="exam"?String(e.date)<String(cur.date):
         String(e.date)>=String(cur.date);
     }
-    if(better)person.candidate=e;
+    if(better)person[slot]=e;
   });
-  return {updatedAt:UPLOADED_HISTORY.updatedAt,
-    entries:Object.keys(byKey).map(function(k){
-      var person=byKey[k],base=person.candidate||person.retakeOnly;
+  var entries=[];
+  Object.keys(byKey).forEach(function(k){
+    var person=byKey[k];
+    ["exam","practice"].forEach(function(slot){
+      var base=person[slot];if(!base)return;
       var out={},prop;
       for(prop in base)out[prop]=base[prop];
       out.attempts=normalizeAttempts(person.attemptsByWeek[String(base.week)]);
-      out.ranked=!!person.candidate;
-      out.isRetake=!person.candidate;
-      return out;
-    })};
+      out.ranked=true;out.isRetake=false;
+      entries.push(out);
+    });
+    if(!person.exam&&person.retakeOnly){
+      var base2=person.retakeOnly,out2={},prop2;
+      for(prop2 in base2)out2[prop2]=base2[prop2];
+      out2.attempts=normalizeAttempts(person.attemptsByWeek[String(base2.week)]);
+      out2.ranked=false;out2.isRetake=true;
+      entries.push(out2);
+    }
+  });
+  return {updatedAt:UPLOADED_HISTORY.updatedAt,entries:entries};
 })();
 function readJSONKey(key){
   try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}
@@ -1378,9 +1410,21 @@ function readJSONKey(key){
 function writeJSONKey(key,val){
   try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}
 }
+function normalizeBoost(b){
+  b=(b&&typeof b==="object")?b:{};
+  var warm=(b.warmupDone&&typeof b.warmupDone==="object")?b.warmupDone:{};
+  var warmOut={};
+  Object.keys(warm).forEach(function(k){if(warm[k])warmOut[k]=true});
+  return {count:cleanAttemptCount(b.count),
+    lastDate:typeof b.lastDate==="string"?b.lastDate:"",
+    lastWeek:typeof b.lastWeek==="number"?b.lastWeek:null,
+    lastRate:typeof b.lastRate==="number"?b.lastRate:null,
+    warmupDone:warmOut};
+}
 function freshProfile(displayName){
   return {playerName:displayName||"",startDate:todayStr(),selectedWeek:null,
     records:{},attempts:{},wrongWords:{},mergedUploadedKeys:[],streakBase:null,
+    boost:normalizeBoost(null),
     claimedAnonymousRecordings:false,claimedRecordingNames:[]};
 }
 function sanitizeProfile(p,displayName){
@@ -1395,6 +1439,7 @@ function sanitizeProfile(p,displayName){
   if(p.wrongWords&&typeof p.wrongWords==="object")out.wrongWords=p.wrongWords;
   if(Array.isArray(p.mergedUploadedKeys))out.mergedUploadedKeys=p.mergedUploadedKeys;
   if(p.streakBase&&typeof p.streakBase.weeks==="number")out.streakBase=p.streakBase;
+  out.boost=normalizeBoost(p.boost);
   out.claimedAnonymousRecordings=!!p.claimedAnonymousRecordings;
   if(Array.isArray(p.claimedRecordingNames))
     out.claimedRecordingNames=p.claimedRecordingNames.filter(function(x){return typeof x==="string"});
@@ -1406,7 +1451,7 @@ function applyProfile(profile,shared){
   return {startDate:profile.startDate,selectedWeek:profile.selectedWeek,
     records:profile.records,attempts:profile.attempts,wrongWords:profile.wrongWords,
     playerName:profile.playerName,mergedUploadedKeys:profile.mergedUploadedKeys,
-    streakBase:profile.streakBase,
+    streakBase:profile.streakBase,boost:normalizeBoost(profile.boost),
     claimedAnonymousRecordings:profile.claimedAnonymousRecordings,
     claimedRecordingNames:profile.claimedRecordingNames||[],
     leaderboard:Array.isArray(shared.leaderboard)?shared.leaderboard:[],
@@ -1418,7 +1463,7 @@ function profileFromStoreObject(s){
   return {playerName:s.playerName||"",startDate:s.startDate,
     selectedWeek:s.selectedWeek,records:s.records||{},attempts:s.attempts||{},
     wrongWords:s.wrongWords||{},mergedUploadedKeys:s.mergedUploadedKeys||[],
-    streakBase:s.streakBase||null,
+    streakBase:s.streakBase||null,boost:normalizeBoost(s.boost),
     claimedAnonymousRecordings:!!s.claimedAnonymousRecordings,
     claimedRecordingNames:Array.isArray(s.claimedRecordingNames)?s.claimedRecordingNames:[]};
 }
@@ -1442,6 +1487,9 @@ function recordFromUploaded(e){
     wrongCount:typeof e.wrongCount==="number"?e.wrongCount:
       (e.wrongWords?e.wrongWords.length:null),
     wrongWords:e.wrongWords||null,
+    readingComp:e.readingComp||null,grammarComp:e.grammarComp||null,
+    speakingSelfScore:typeof e.speakingSelfScore==="number"?e.speakingSelfScore:null,
+    speakingRecorded:typeof e.speakingRecorded==="boolean"?e.speakingRecorded:null,
     stars:typeof e.stars==="number"?e.stars:null,
     streakWeeks:typeof e.streakWeeks==="number"?e.streakWeeks:null,
     attempts:entryAttempts(e),
@@ -1594,10 +1642,18 @@ function mergeProfileRecordsInto(s,source,opts){
       if(!s.wrongWords[word])s.wrongWords[word]=incoming;
       else{
         s.wrongWords[word].count=Math.max(s.wrongWords[word].count||1,incoming.count||1);
+        s.wrongWords[word].streak=Math.max(s.wrongWords[word].streak||0,incoming.streak||0);
         if(!s.wrongWords[word].zh&&incoming.zh)s.wrongWords[word].zh=incoming.zh;
       }
     });
   }
+  var srcBoost=normalizeBoost(src.boost),dstBoost=normalizeBoost(s.boost);
+  if(srcBoost.count>dstBoost.count){
+    dstBoost.count=srcBoost.count;dstBoost.lastDate=srcBoost.lastDate;
+    dstBoost.lastWeek=srcBoost.lastWeek;dstBoost.lastRate=srcBoost.lastRate;
+  }
+  Object.keys(srcBoost.warmupDone).forEach(function(k){dstBoost.warmupDone[k]=true});
+  s.boost=dstBoost;
   (src.mergedUploadedKeys||[]).forEach(function(k){
     if(s.mergedUploadedKeys.indexOf(k)<0)s.mergedUploadedKeys.push(k);
   });
@@ -1671,7 +1727,7 @@ function loadStore(){
     var profile=sanitizeProfile({playerName:displayName,
       startDate:legacy.startDate,selectedWeek:legacy.selectedWeek,
       records:legacy.records,attempts:legacy.attempts,
-      wrongWords:legacy.wrongWords},displayName);
+      wrongWords:legacy.wrongWords,boost:legacy.boost},displayName);
     var migrated=applyProfile(profile,storeMeta);
     mergeUploadedIntoStore(migrated);
     writeJSONKey(profileStorageKey(key),profileFromStoreObject(migrated));
@@ -2194,16 +2250,16 @@ if(!store.selectedWeek)store.selectedWeek=autoWeek();
 /* 開頁不無條件覆寫存檔：只有已記住名字、或剛找回舊紀錄時
    才寫回，避免只是打開看排行榜就建立無名 profile 或蓋掉資料。 */
 if(store.playerName||anonymousMergedNotice)saveStore();
-var view="home",session=null,lastResult=null,toastTimer=null;
+var view="home",session=null,lastResult=null,lastBoostResult=null,toastTimer=null;
 var historyState={status:"idle",takes:{},urls:[],error:""};
 /* Safari bfcache 還原／其他分頁剛交卷時，重新讀磁碟最新成績，
    不要停留在交卷前的舊畫面，也不要用舊狀態覆寫新成績。 */
 function reloadStoreFromDisk(){
   if(session)return;
-  var before=JSON.stringify(store.records||{})+JSON.stringify(store.attempts||{});
+  var before=JSON.stringify(store.records||{})+JSON.stringify(store.attempts||{})+JSON.stringify(store.boost||{})+JSON.stringify(store.wrongWords||{});
   var fresh=loadStore();
   if(!fresh.selectedWeek)fresh.selectedWeek=autoWeek();
-  var after=JSON.stringify(fresh.records||{})+JSON.stringify(fresh.attempts||{});
+  var after=JSON.stringify(fresh.records||{})+JSON.stringify(fresh.attempts||{})+JSON.stringify(fresh.boost||{})+JSON.stringify(fresh.wrongWords||{});
   if(before===after&&normalizeNameKey(fresh.playerName)===
       normalizeNameKey(store.playerName))return;
   store=fresh;
@@ -2743,6 +2799,7 @@ function showVoiceModal(){
       '<div class="speedscale" aria-hidden="true"><span>0.5x</span><span>1.0x</span><span>1.5x</span><span>2.0x</span></div>'+
       '<p class="speednote">拖好後點下面「試聽」聽看看：只變快慢、聲音高低不變，還是原本的女聲。單字、例句、選項、聽力、拼字和口說範例都會用這個速度，下次打開也會記住。</p>'+
     '</div>'+
+    '<p style="color:var(--muted);font-weight:700">'+esc(azureUsageText())+'</p>'+
     '<div class="btnrow"><button class="btn primary grow" data-action="voice-test-natural">'+icon("speaker",20)+' 試聽自然美式發音</button></div>'+
     '<p style="color:var(--muted);font-weight:700">如果點了沒聲音，先檢查 iPad 側邊靜音開關和音量，再點一次喇叭。</p>'+
     '<div class="btnrow"><button class="btn grow" data-action="cancel-modal">關閉</button></div>'+
@@ -2778,7 +2835,7 @@ function toast(msg){
 }
 function weekRec(n){return store.records[String(n)]||{}}
 function activeWrong(){
-  return Object.keys(store.wrongWords).map(function(k){var w=store.wrongWords[k];return {word:k,zh:w.zh,count:w.count,week:w.week}})
+  return Object.keys(store.wrongWords).map(function(k){var w=store.wrongWords[k];return {word:k,zh:w.zh,count:w.count,week:w.week,streak:w.streak||0,source:w.source||""}})
     .sort(function(a,b){return b.count-a.count||b.week-a.week});
 }
 function streakWeeks(){
@@ -2819,6 +2876,7 @@ function render(){
   else if(view==="leaderboard")app.innerHTML=leaderboardHTML();
   else if(view==="session")app.innerHTML=sessionHTML();
   else if(view==="result")app.innerHTML=resultHTML();
+  else if(view==="boost-result")app.innerHTML=boostResultHTML();
   window.scrollTo(0,0);
 }
 function homeHTML(){
@@ -2831,8 +2889,12 @@ function homeHTML(){
   for(var i=1;i<=8;i++){var r=weekRec(i);if(r.exam){examDone++;examSum+=r.exam.total}}
   var avg=examDone?Math.round(examSum/examDone):"—";
   var lbRanked=PUBLIC_LEADERBOARD.entries.filter(function(e){return e.ranked!==false});
+  var lbPeople={};lbRanked.forEach(function(e){lbPeople[normalizeNameKey(e.name)]=1});
   var lbStatus=lbRanked.length?
-    "公開排行榜目前有 "+lbRanked.length+" 人・第 1 名 "+lbRanked.slice().sort(function(a,b){return b.total-a.total})[0].name+"。點進去看所有人的名次和練習／考試次數。":
+    "公開排行榜目前有 "+Object.keys(lbPeople).length+" 人，練習和考試分開列："+
+      lbRanked.slice().sort(function(a,b){return b.total-a.total}).slice(0,4).map(function(e){
+        return e.name+" "+(e.mode==="exam"?"考試":"練習")+e.total+"分"}).join("・")+
+      "。點進去看所有人的名次和練習／考試次數。":
     "公開排行榜尚無計入排名的上傳分數，考完按「📤 上傳分數」送出，助理約每 30 分鐘檢查更新。點進去看說明。";
   var chips="";
   for(var n=1;n<=8;n++){
@@ -2841,6 +2903,11 @@ function homeHTML(){
       '<small>'+esc(WEEKS[n-1].zh)+'</small></button>';
   }
   var weekAttempts=attemptsForWeek(wk);
+  var prevBoostInfo=wk>1?latestBoostInfo(wk-1):null;
+  var satExtra=(prevBoostInfo&&!boostState().warmupDone[String(wk)])?
+    "開始前會先暖身複習第 "+(wk-1)+" 週錯字和最弱的"+prevBoostInfo.weak.label+"，做完才進本週新題（暖身不計分）。":"";
+  var sunExtra=prevBoostInfo?
+    "另外混入 2 題上週錯題同類型題確認學會，不計入考試分數。":"";
   var satBadge=weekAttempts.practice?'<span class="done-badge">本週練習第 '+weekAttempts.practice+' 次'+(rec.practice?'・最近 '+rec.practice.total+' 分（'+esc(rec.practice.date)+'）':"")+'</span>':"";
   var sunBadge=rec.exam?'<span class="done-badge">本週考試第 '+weekAttempts.exam+' 次・第一次考試 '+rec.exam.total+' 分（計入排名）'+(weekAttempts.exam>1&&rec.examRetake?'・重考不計排名':"")+'</span>':
     weekAttempts.exam?'<span class="done-badge">本週查無第一次考試紀錄・補考算第一次考試（計入排名）</span>':"";
@@ -2877,7 +2944,7 @@ function homeHTML(){
   '</section>'+
   '<section class="modes">'+
     '<div class="mode sat"><div class="when">SATURDAY・週六</div><h2>練習模式</h2>'+satBadge+
-      '<p>先看單字表點發音、跟讀例句，再一題一題練習。答錯立刻拆題講解，不怕錯，錯了學得更多。練習不限次數，每完成一次都會記錄次數。</p>'+
+      '<p>先看單字表點發音、跟讀例句，再一題一題練習。答錯立刻拆題講解，不怕錯，錯了學得更多。練習不限次數，每完成一次都會記錄次數。'+esc(satExtra)+'</p>'+
       '<ul><li>'+icon("book",20)+' 單字表＋選項單字預習（點了就唸）</li>'+
       '<li>'+icon("head",20)+' 聽力對話 2 題（可重播）</li>'+
       '<li>'+icon("mic",20)+' 口說跟讀 2 句（語音辨識評分／錄音回放比對）</li>'+
@@ -2885,7 +2952,7 @@ function homeHTML(){
       '<li>'+icon("pen",20)+' 拼字輸入 5 題＋寫作 1 篇（Writing 20 分，交卷後給正確版逐句對照）</li></ul>'+
       '<button class="bigbtn" data-action="start" data-mode="practice">'+icon("play",22)+(weekAttempts.practice?"再練一次（不限次數）":"開始週六練習")+'</button></div>'+
     '<div class="mode sun"><div class="when">SUNDAY・週日</div><h2>考試模式</h2>'+sunBadge+
-      '<p>計時 25 分鐘，聽力與閱讀為主，加上口說跟讀與短寫作。考完立刻看總分、各項分數和錯字。本週第一次考試計入排行榜；之後可以重考練習，但標明「重考（不計排名）」，不會覆蓋第一次成績，次數照樣記錄。</p>'+
+      '<p>計時 25 分鐘，聽力與閱讀為主，加上口說跟讀與短寫作。考完立刻看總分、各項分數和錯字。本週第一次考試計入排行榜；之後可以重考練習，但標明「重考（不計排名）」，不會覆蓋第一次成績，次數照樣記錄。'+esc(sunExtra)+'</p>'+
       '<ul><li>'+icon("head",20)+' 聽力 3 題（30 分）</li>'+
       '<li>'+icon("book",20)+' 閱讀＋文法 5 題（40 分）</li>'+
       '<li>'+icon("mic",20)+' 口說跟讀 2 句（辨識評分／錄音回放，15 分）</li>'+
@@ -2893,6 +2960,7 @@ function homeHTML(){
       '<li>'+icon("clock",20)+' 計時 25 分鐘，時間到自動交卷</li></ul>'+
       '<button class="bigbtn" data-action="start" data-mode="exam">'+icon("clock",22)+(rec.exam?"再考一次（重考・不計排名）":weekAttempts.exam?"開始補考（算第一次・計入排名）":"開始週日考試（第一次計入排名）")+'</button></div>'+
   '</section>'+
+  homeBoostCardHTML()+
   '<section class="card"><h2>每週這樣練</h2><p class="sub">平日忙沒關係，週末兩天各一小段，持續比一次寫很多更重要。</p>'+
     '<div class="howto">'+
     '<div class="step"><div class="n">1</div><b>週六先背單字</b><span>點單字聽發音，跟著唸例句，再看選項單字預習。</span></div>'+
@@ -2908,13 +2976,404 @@ function homeHTML(){
   '</section>';
 }
 
+/* ---------- 加強上週／隔週複習 ----------
+   依目前名字最近一週成績自動組題：錯字本單字（拼字＋選擇）、
+   最弱技能小練習、上週錯題同類型題。加強不計排行榜、不算
+   考試次數，另記加強次數；錯字連續答對兩次才畢業移出錯字本，
+   答錯連續次數歸零。新一週週六練習前自動暖身，週日考試混入
+   同類型題（不計分）。 */
+function boostState(){
+  if(!store.boost)store.boost=normalizeBoost(null);
+  store.boost=normalizeBoost(store.boost);
+  return store.boost;
+}
+function applyWrongWordResult(word,zh,ok,week,source){
+  if(!word)return false;
+  if(!store.wrongWords)store.wrongWords={};
+  var cur=store.wrongWords[word];
+  if(ok){
+    if(!cur)return false;
+    cur.streak=(cur.streak||0)+1;
+    if(zh&&!cur.zh)cur.zh=zh;
+    if(cur.streak>=2){delete store.wrongWords[word];return true}
+    return false;
+  }
+  if(!cur)cur={zh:zh||"",count:0,week:week,streak:0};
+  cur.count=(cur.count||0)+1;cur.streak=0;
+  if(zh)cur.zh=zh;
+  if(week)cur.week=week;
+  if(source)cur.source=source;
+  store.wrongWords[word]=cur;
+  return false;
+}
+function latestBoostInfo(targetWeek){
+  var weeks=[];
+  if(targetWeek)weeks=[targetWeek];
+  else for(var n=8;n>=1;n--)weeks.push(n);
+  for(var wi=0;wi<weeks.length;wi++){
+    var wk=weeks[wi],rec=weekRec(wk);
+    var mode=rec.exam?"exam":rec.practice?"practice":rec.examRetake?"exam":null;
+    if(!mode)continue;
+    var r=rec.exam||rec.practice||rec.examRetake;
+    if(!r||!r.sections)continue;
+    var max=mode==="exam"?{listening:30,speaking:15,reading:40,writing:15}
+      :{listening:25,speaking:20,reading:35,writing:20};
+    var ratios={},weakKey="reading",weakRatio=2;
+    ["listening","speaking","reading","writing"].forEach(function(k){
+      ratios[k]=typeof r.sections[k]==="number"?r.sections[k]/max[k]:1;
+      if(ratios[k]<weakRatio){weakRatio=ratios[k];weakKey=k}
+    });
+    var grammar=null;
+    if(r.answers){
+      var items=readingItemsFromAnswers(mode,r.answers,wk);
+      var g=items.filter(function(x){return x.type==="G"});
+      var rd=items.filter(function(x){return x.type!=="G"});
+      if(g.length)grammar={gOk:g.filter(function(x){return x.ok}).length,gTot:g.length,
+        rOk:rd.filter(function(x){return x.ok}).length,rTot:rd.length};
+    }
+    var wrongWords=(r.wrongWords||[]).map(function(x){
+      return typeof x==="string"?x:x.word});
+    if(!grammar&&r.grammarComp&&r.readingComp)
+      grammar={gOk:r.grammarComp.ok,gTot:r.grammarComp.total,
+        rOk:r.readingComp.ok,rTot:r.readingComp.total};
+    var grammarWrong=wrongWords.some(function(w){
+      return /^(did|in|goes|more interesting|does|was|were|has|have)$/i.test(w)});
+    var weakLabel={listening:"聽力",speaking:"口說",writing:"寫作",
+      reading:(grammar&&grammar.gTot&&grammar.gOk/grammar.gTot<=
+        (grammar.rTot?grammar.rOk/grammar.rTot:1))||grammarWrong?
+        "閱讀文法":"閱讀理解"}[weakKey];
+    return {week:wk,mode:mode,rec:r,max:max,ratios:ratios,grammar:grammar,
+      weak:{key:weakKey,label:weakLabel,
+        displayLabel:weakKey==="reading"?"閱讀":weakLabel,ratio:weakRatio,
+        score:r.sections[weakKey],max:max[weakKey]},
+      wrongWords:wrongWords};
+  }
+  return null;
+}
+function boostWrongSelection(info){
+  var latest={};
+  (info.wrongWords||[]).forEach(function(w){latest[String(w).toLowerCase()]=1});
+  var all=activeWrong().filter(function(x){
+    return !x.week||x.week<=info.week});
+  function isShort(x){return x.word.split(/\s+/).length<=2&&x.word.length<=20}
+  function byPriority(a,b){
+    return (isShort(a)?0:1)-(isShort(b)?0:1)||(b.count||0)-(a.count||0);
+  }
+  var groupA=all.filter(function(x){return latest[x.word.toLowerCase()]}).sort(byPriority);
+  var groupB=all.filter(function(x){return !latest[x.word.toLowerCase()]}).sort(byPriority);
+  var selected=[];
+  groupA.slice(0,3).forEach(function(x){selected.push(x)});
+  groupB.forEach(function(x){if(selected.length<6)selected.push(x)});
+  groupA.slice(3).forEach(function(x){if(selected.length<6)selected.push(x)});
+  return {selected:selected,remainingCount:Math.max(0,all.length-selected.length),
+    total:all.length};
+}
+function boostSeed(str){
+  var h=0;String(str).split("").forEach(function(c){h=(h*31+c.charCodeAt(0))%997});
+  return h;
+}
+function boostChoiceStep(info,x,zhPrompt){
+  var w=WEEKS[info.week-1],pool=[],seen={};
+  function addPool(word,zh){
+    var key=String(word).toLowerCase();
+    if(!word||seen[key]||key===x.word.toLowerCase())return;
+    seen[key]=1;pool.push({word:word,zh:zh||""});
+  }
+  activeWrong().forEach(function(o){addPool(o.word,o.zh)});
+  w.vocab.forEach(function(v){addPool(v[0],v[1])});
+  w.practice.concat(w.exam).forEach(function(q){
+    addPool(q[4][q[5]],q[6][q[5]])});
+  var seed=boostSeed(x.word+(zhPrompt?"zh":"en")+boostState().count);
+  var distractors=[];
+  for(var i=0;i<pool.length&&distractors.length<3;i++){
+    var cand=pool[(seed+i*7)%pool.length];
+    if(distractors.indexOf(cand)<0&&
+      (zhPrompt?cand.word:cand.zh)&&
+      (zhPrompt?cand.word.toLowerCase()!==x.word.toLowerCase():cand.zh!==x.zh))
+      distractors.push(cand);
+  }
+  while(distractors.length<3)
+    distractors.push({word:"practice",zh:"練習"});
+  var ansPos=seed%4,options=[],optionZh=[];
+  var di=0;
+  for(var oi=0;oi<4;oi++){
+    if(oi===ansPos){
+      options.push(zhPrompt?x.word:x.zh);
+      optionZh.push(zhPrompt?x.zh:x.word);
+    }else{
+      var d=distractors[di++];
+      options.push(zhPrompt?d.word:d.zh);
+      optionZh.push(zhPrompt?d.zh:d.word);
+    }
+  }
+  var q=["G","",
+    zhPrompt?("「"+x.zh+"」的英文是哪一個？"):("「"+x.word+"」是什麼意思？"),
+    zhPrompt?"看中文選英文":"看英文選中文",
+    options,ansPos,optionZh,
+    x.word+" 是「"+x.zh+"」。",
+    "把 "+x.word+" 和中文「"+x.zh+"」連在一起記，再點喇叭聽發音跟讀一次。"];
+  return {kind:"mcq",q:q,section:"reading",boost:true,boostKind:"wrong-choice",
+    boostWord:x.word,boostZh:x.zh,boostLabel:"錯字選擇："+x.word};
+}
+var BOOST_VARIANTS={
+  "goes":["G","","She ___ to school by bus every day.","她每天搭公車上學。",
+    ["go","goes","going","gone"],1,["去（原形）","去（第三人稱單數）","正在去","已經去了"],
+    "這句是「她每天搭公車上學」，every day 表示習慣。",
+    "主詞 she 是第三人稱單數，現在簡單式動詞加 -es：goes。"],
+  "more interesting":["G","","This book is ___ than that one.","這本書比那本更有趣。",
+    ["interesting","more interesting","interestinger","most interesting"],1,
+    ["有趣的","更有趣的","（錯誤形式）","最有趣的"],
+    "這句是「這本書比那本更有趣」。",
+    "than 是比較級關鍵字；interesting 是長形容詞，用 more interesting。"],
+  "practice":["G","","You need to ___ speaking every day.","你需要每天練習口說。",
+    ["practice","practices","practicing","practiced"],0,
+    ["練習（原形）","練習（第三人稱）","正在練習","練習了"],
+    "這句是「你需要每天練習口說」。",
+    "need to 後面接原形動詞：need to practice。"],
+  "did":["G","","Yesterday, we ___ our homework together.","昨天我們一起寫了作業。",
+    ["do","does","did","doing"],2,["做（原形）","做（第三人稱）","做了（過去式）","正在做"],
+    "這句是「昨天我們一起寫了作業」。",
+    "Yesterday 是過去時間，動詞用過去式 did。"],
+  "in":["G","","I am interested ___ learning English.","我對學英文有興趣。",
+    ["on","in","at","for"],1,["在……上面","對……有興趣","在（某處）","為了"],
+    "這句是「我對學英文有興趣」。",
+    "be interested in 是固定搭配，記住 interested in + 名詞／V-ing。"]
+};
+function boostSameTypeSteps(info,usedQuestions,limit){
+  var w=WEEKS[info.week-1],steps=[];
+  var sel=boostWrongSelection(info).selected;
+  sel.forEach(function(x){
+    if(steps.length>=limit)return;
+    var variant=BOOST_VARIANTS[x.word.toLowerCase()];
+    if(variant&&!usedQuestions[variant[2]]){
+      usedQuestions[variant[2]]=1;
+      steps.push({kind:"mcq",q:variant,section:"reading",boost:true,
+        boostKind:"same-type",boostWord:x.word,boostZh:x.zh,
+        boostLabel:"上週錯題同類型："+x.word});
+    }
+  });
+  if(steps.length>=limit)return steps;
+  var wrongSet={};
+  activeWrong().forEach(function(x){wrongSet[x.word.toLowerCase()]=x});
+  var types={};
+  w.practice.concat(w.exam).forEach(function(q){
+    if(wrongSet[String(q[4][q[5]]).toLowerCase()])types[q[0]]=1});
+  if(!Object.keys(types).length)types={G:1,R:1};
+  var opposite=info.mode==="practice"?w.exam:w.practice;
+  opposite.forEach(function(q){
+    if(steps.length>=limit||usedQuestions[q[2]]||!types[q[0]])return;
+    usedQuestions[q[2]]=1;
+    var hit=wrongSet[String(q[4][q[5]]).toLowerCase()];
+    steps.push({kind:"mcq",q:q,section:q[0]==="L"?"listening":"reading",
+      boost:true,boostKind:"same-type",
+      boostWord:hit?hit.word:null,boostZh:hit?hit.zh:"",
+      boostLabel:"上週錯題同類型題"});
+  });
+  return steps;
+}
+function buildBoostSteps(info,opts){
+  opts=opts||{};
+  var w=WEEKS[info.week-1],steps=[],usedQuestions={};
+  var sel=boostWrongSelection(info);
+  var wrongList=opts.warmup?sel.selected.slice(0,4):sel.selected;
+  wrongList.forEach(function(x){
+    var isShort=x.word.split(/\s+/).length<=2&&x.word.length<=20;
+    if(isShort){
+      var vocab=w.vocab.filter(function(v){
+        return v[0].toLowerCase()===x.word.toLowerCase()})[0];
+      steps.push({kind:"spelling",word:x.word,zh:x.zh,
+        exampleZh:vocab?vocab[3]:"聽發音、看中文，拼出這個錯字。",
+        section:"writing",boost:true,boostKind:"wrong-spelling",
+        boostWord:x.word,boostZh:x.zh,boostLabel:"錯字拼字："+x.word,
+        spellNo:steps.length+1,spellTotal:wrongList.length});
+      steps.push(boostChoiceStep(info,x,true));
+    }else{
+      steps.push(boostChoiceStep(info,x,false));
+      steps.push(boostChoiceStep(info,x,true));
+    }
+  });
+  /* 最弱技能小練習：用另一套題（練習↔考試）避免背答案 */
+  var opposite=info.mode==="practice"?w.exam:w.practice;
+  var weakKey=info.weak.key;
+  if(weakKey==="listening"){
+    opposite.filter(function(q){return q[0]==="L"}).slice(0,2).forEach(function(q){
+      if(usedQuestions[q[2]])return;usedQuestions[q[2]]=1;
+      steps.push({kind:"mcq",q:q,section:"listening",boost:true,
+        boostKind:"weak",boostLabel:"最弱技能加強：聽力"});
+    });
+  }else if(weakKey==="speaking"){
+    (info.mode==="practice"?w.speakE:w.speakP).forEach(function(s){
+      steps.push({kind:"speak",sentence:s[0],zh:s[1],section:"speaking",
+        boost:true,boostKind:"weak",boostLabel:"最弱技能加強：口說"});
+    });
+  }else if(weakKey==="writing"){
+    w.vocab.slice(0,2).forEach(function(v,i){
+      steps.push({kind:"spelling",word:v[0],zh:v[1],exampleZh:v[3],
+        section:"writing",boost:true,boostKind:"weak",
+        boostLabel:"最弱技能加強：寫作拼字 "+v[0],
+        spellNo:i+1,spellTotal:2});
+    });
+    if(opts.includeWrite){
+      var wd=info.mode==="practice"?w.writeE:w.writeP;
+      steps.push({kind:"write",boost:true,boostKind:"weak",
+        boostLabel:"最弱技能加強：短寫作",section:"writing",
+        data:{prompt:wd.prompt,zh:wd.zh+"（加強模式寫 30–50 字就好）",
+          keywords:wd.keywords,example:wd.example,miniWords:30}});
+    }
+  }else{
+    var grammarFirst=info.weak.label==="閱讀文法";
+    var readingQs=opposite.filter(function(q){return q[0]!=="L"});
+    var ordered=readingQs.filter(function(q){
+        return grammarFirst?q[0]==="G":q[0]==="R"})
+      .concat(readingQs.filter(function(q){
+        return grammarFirst?q[0]==="R":q[0]==="G"}));
+    ordered.slice(0,opts.warmup?2:3).forEach(function(q){
+      if(usedQuestions[q[2]])return;usedQuestions[q[2]]=1;
+      steps.push({kind:"mcq",q:q,section:"reading",boost:true,
+        boostKind:"weak",boostLabel:"最弱技能加強："+info.weak.label});
+    });
+  }
+  if(!opts.warmup)
+    boostSameTypeSteps(info,usedQuestions,2).forEach(function(st){steps.push(st)});
+  /* 拼字題號重編，避免和總步數混淆 */
+  var spellSteps=steps.filter(function(st){return st.kind==="spelling"});
+  spellSteps.forEach(function(st,i){st.spellNo=i+1;st.spellTotal=spellSteps.length});
+  return steps;
+}
+function evaluateBoostSteps(s){
+  if(s.boostSummary)return s.boostSummary;
+  var details=[],graduated=[];
+  s.steps.forEach(function(step,i){
+    if(!step.boost)return;
+    var ok=false,label=step.boostLabel||"複習題";
+    if(step.kind==="mcq"){
+      var ans=s.answers[i];
+      ok=!!ans&&ans.selected===step.q[5];
+    }else if(step.kind==="spelling"){
+      var st=s.spelling[i]||{};
+      ok=st.firstCorrect===true;
+    }else if(step.kind==="speak"){
+      ok=typeof s.speakScores[i]==="number"&&s.speakScores[i]>=0.6;
+    }else if(step.kind==="write"){
+      var kw=keywordUsage(step.data.keywords,s.writeText).filter(Boolean).length;
+      ok=wordCount(s.writeText)>=(step.data.miniWords||30)&&kw>=2;
+    }
+    details.push({label:label,ok:ok,kind:step.boostKind||""});
+    if(step.boostWord){
+      var grad=applyWrongWordResult(step.boostWord,step.boostZh||"",ok,
+        s.boostInfo?s.boostInfo.week:s.week,"boost");
+      if(grad&&graduated.indexOf(step.boostWord)<0)graduated.push(step.boostWord);
+    }
+  });
+  var correct=details.filter(function(d){return d.ok}).length;
+  var summary={total:details.length,correct:correct,
+    rate:details.length?Math.round(correct/details.length*100):0,
+    graduated:graduated,
+    remaining:activeWrong().map(function(x){
+      return {word:x.word,zh:x.zh,streak:x.streak||0}}),
+    weakLabel:s.boostInfo?s.boostInfo.weak.label:"",
+    week:s.boostInfo?s.boostInfo.week:s.week,details:details};
+  s.boostSummary=summary;
+  return summary;
+}
+function boostSummaryHTML(summary,title){
+  if(!summary||!summary.total)return "";
+  var grad=summary.graduated.length?
+    summary.graduated.map(function(w){
+      return '<span class="tag" style="background:var(--good-bg);color:var(--good)">🎓 '+esc(w)+' 畢業</span>'}).join(" "):
+    "這次還沒有錯字畢業（連續答對兩次才畢業）。";
+  var remain=summary.remaining.length?
+    summary.remaining.map(function(x){
+      return '<span class="tag">'+esc(x.word)+'（'+esc(x.zh)+'・連續答對 '+(x.streak||0)+'／2）</span>'}).join(" "):
+    "錯字本已清空，太棒了！";
+  return '<section class="card"><h2>'+esc(title||"加強上週複習結果")+'</h2>'+
+    '<p class="sub">第 '+summary.week+' 週複習・最弱技能：'+esc(summary.weakLabel)+
+    '・不計排行榜、不算考試次數。</p>'+
+    '<div class="explain-grid">'+
+    '<div class="explain-cell teal"><div class="v">'+summary.rate+'%</div><div class="l">這次複習答對率</div></div>'+
+    '<div class="explain-cell"><div class="v">'+summary.correct+' / '+summary.total+'</div><div class="l">答對題數</div></div>'+
+    '<div class="explain-cell blue"><div class="v">'+summary.graduated.length+'</div><div class="l">畢業錯字</div></div></div>'+
+    '<p style="font-weight:800;line-height:1.8">畢業（連續答對兩次移出錯字本）：'+grad+'</p>'+
+    '<p style="font-weight:800;line-height:1.8">還要留在錯字本：'+remain+'</p>'+
+    '<ul class="change-list">'+summary.details.map(function(d){
+      return '<li>'+(d.ok?"✅":"❌")+' '+esc(d.label)+'</li>'}).join("")+'</ul></section>';
+}
+function boostResultHTML(){
+  var r=lastBoostResult;
+  if(!r)return '<div class="card empty">還沒有加強結果，先回首頁開始加強上週。</div>';
+  return '<section class="scorehero"><div class="of">加強上週・第 '+r.week+' 週複習（不計排名）</div>'+
+    '<div class="big">'+r.rate+'<span style="font-size:2rem">%</span></div>'+
+    '<div class="of">複習答對率・答對 '+r.correct+' / '+r.total+' 題</div>'+
+    '<h2>'+(r.rate>=80?"補得很穩，弱項有進步！":r.rate>=50?"有補到重點，還留在錯字本的下次再加強。":"沒關係，錯字就是要這樣一題一題補回來。")+'</h2>'+
+    '<p>這是第 '+r.boostCount+' 次加強。不計排行榜、不算考試次數，練習／考試次數都沒有增加。</p></section>'+
+    (r.saveVerified?'<div class="uploadwarn" style="background:var(--good-bg);border-color:var(--good)"><b>✅ 加強結果已保存並讀回驗證</b>（'+esc(playerName())+'・加強第 '+r.boostCount+' 次）。</div>':
+      '<div class="uploadwarn"><b>⚠️ 加強結果還沒保存成功</b>，先不要關頁；錯字畢業狀態可能沒留住，下次加強會再複習。</div>')+
+    boostSummaryHTML(r,"這次加強明細")+
+    ((r.speakDetails||[]).length?'<section class="card"><h2>口說加強回放</h2>'+
+      r.speakDetails.map(function(d,i){
+        var recOk=!!(d.recorded&&d.url);
+        return '<div class="reviewitem"><div class="head"><span>口說第 '+(i+1)+' 句</span>'+
+        '<span class="badge '+(recOk?"ok":"no")+'">'+(recOk?"✅ 錄音成功（約 "+Math.round(d.duration)+" 秒）":"❌ 沒有錄到")+'</span>'+
+        (typeof d.similarity==="number"?'<span class="badge info">辨識相似度 '+Math.round(d.similarity*100)+'%</span>':
+          d.score!==null?'<span class="badge info">自我評分 '+Math.round(d.score*100)+'%</span>':"")+'</div>'+
+        '<div style="font-weight:800">'+esc(d.sentence)+'</div><div style="color:var(--muted)">'+esc(d.zh)+'</div>'+
+        (d.transcript&&d.transcript!=="（自我評分）"?'<div class="transcript" style="text-align:left"><b>辨識到的內容：</b>'+esc(d.transcript)+'</div>'+
+          wordCompareHTML(d.sentence,d.transcript):"")+
+        (recOk?'<audio class="ownrec" controls preload="metadata" src="'+escAttr(d.url)+'" aria-label="我的加強錄音"></audio>':"")+
+        '<div class="btnrow"><button class="btn primary" data-action="shadow" data-text="'+escAttr(d.sentence)+'">聽範例比對</button></div></div>'}).join("")+'</section>':"")+
+    '<div class="btnrow"><button class="btn primary grow" data-action="nav" data-view="home">回首頁</button>'+
+    '<button class="btn grow" data-action="start" data-mode="boost">再加強一次</button>'+
+    '<button class="btn grow" data-action="nav" data-view="wrong">看錯字本</button></div>';
+}
+function homeBoostCardHTML(){
+  var name=playerName(),info=name?latestBoostInfo():null;
+  var head='<section class="mode boost"><div class="when">REVIEW・加強上週</div><h2>加強上週練習</h2>';
+  if(!name){
+    return head+'<p>先點你的名字，系統會依你最近一週成績自動組複習：錯字拼字＋選擇、最弱技能小練習、上週錯題同類型題。不計排行榜、不算考試次數。</p>'+
+      '<button class="bigbtn" data-action="start" data-mode="boost">'+icon("play",22)+'先選名字，再加強上週</button></section>';
+  }
+  if(!info){
+    return head+'<p>還沒有上週紀錄，先完成本週練習。完成週六練習或週日考試後，這裡會依成績自動組加強複習。</p>'+
+      '<button class="bigbtn" data-action="start" data-mode="practice">'+icon("play",22)+'開始本週練習</button></section>';
+  }
+  var sel=boostWrongSelection(info);
+  var chips=sel.selected.map(function(x){
+    return '<span>'+esc(x.word)+'（'+esc(x.zh)+'）</span>'}).join("");
+  var bs=boostState();
+  return head+'<p>依 '+esc(name)+' 最近一週成績（第 '+info.week+' 週'+
+    (info.mode==="exam"?"週日考試":"週六練習")+' '+info.rec.total+' 分）自動組題：'+
+    '最弱的是<b>'+esc(info.weak.displayLabel||info.weak.label)+' '+info.weak.score+'／'+info.weak.max+'</b>'+
+    (info.grammar?'（閱讀理解 '+info.grammar.rOk+'／'+info.grammar.rTot+
+      '、文法 '+info.grammar.gOk+'／'+info.grammar.gTot+'，優先加強文法）':"")+
+    '，先補錯字、再練弱項、最後做上週錯題同類型題確認學會。'+
+    '不計排行榜、不算考試次數；錯字連續答對兩次才畢業。'+
+    (bs.count?'已加強 '+bs.count+' 次'+(bs.lastRate!==null?'，上次答對率 '+bs.lastRate+'%':"")+'。':"")+
+    (sel.remainingCount?'錯字本還有 '+sel.remainingCount+' 個這次先不排，下次加強再輪到。':"")+'</p>'+
+    (chips?'<div class="boostchips">'+chips+'</div>':"")+
+    '<button class="bigbtn" data-action="start" data-mode="boost">'+icon("play",22)+
+    '開始加強上週（不計排名）</button></section>';
+}
+
 function startSession(mode){
   if(!playerName()){
     if(typeof showNameRequiredModal==="function")showNameRequiredModal(mode);
     return;
   }
-  var wk=store.selectedWeek,w=WEEKS[wk-1],steps=[];
-  if(mode==="practice"){
+  var wk=store.selectedWeek,w=WEEKS[wk-1],steps=[],boostInfo=null;
+  if(mode==="boost"){
+    boostInfo=latestBoostInfo();
+    if(!boostInfo){toast("還沒有上週紀錄，先完成本週練習。");view="home";render();return}
+    wk=boostInfo.week;w=WEEKS[wk-1];
+    steps=buildBoostSteps(boostInfo,{includeWrite:true});
+  }else if(mode==="practice"){
+    if(wk>1&&!boostState().warmupDone[String(wk)]){
+      var prevInfo=latestBoostInfo(wk-1);
+      if(prevInfo){
+        boostInfo=prevInfo;
+        buildBoostSteps(prevInfo,{includeWrite:false,warmup:true}).forEach(function(st){
+          st.boostWarmup=true;steps.push(st)});
+      }
+    }
     steps.push({kind:"vocab"});
     w.practice.slice(0,2).forEach(function(q){steps.push({kind:"mcq",q:q,section:"listening"})});
     w.speakP.forEach(function(s){steps.push({kind:"speak",sentence:s[0],zh:s[1],section:"speaking"})});
@@ -2924,28 +3383,38 @@ function startSession(mode){
   }else{
     w.exam.slice(0,3).forEach(function(q){steps.push({kind:"mcq",q:q,section:"listening"})});
     w.exam.slice(3).forEach(function(q){steps.push({kind:"mcq",q:q,section:"reading"})});
+    if(wk>1){
+      var prevExamInfo=latestBoostInfo(wk-1);
+      if(prevExamInfo){
+        boostInfo=prevExamInfo;
+        boostSameTypeSteps(prevExamInfo,{},2).forEach(function(st){
+          st.examReview=true;steps.push(st)});
+      }
+    }
     w.speakE.forEach(function(s){steps.push({kind:"speak",sentence:s[0],zh:s[1],section:"speaking"})});
     spellingSteps(w,mode,wk).forEach(function(st){steps.push(st)});
     steps.push({kind:"write",data:w.writeE,section:"writing"});
   }
   cleanupActiveRecording(true);
   if(lastResult&&lastResult.speakDetails)lastResult.speakDetails.forEach(function(d){if(d.url)try{URL.revokeObjectURL(d.url)}catch(e){}});
-  lastResult=null;
+  lastResult=null;lastBoostResult=null;
   var startAttempts=attemptsForWeek(wk);
   /* 查無第一次考試紀錄時，補考算第一次（計入排名），
      就算次數欄位殘留舊次數也不標重考、不擋。 */
   var hasOfficialExam=!!weekRec(wk).exam;
   var isMakeupFirst=mode==="exam"&&!hasOfficialExam&&startAttempts.exam>=1;
   session={mode:mode,week:wk,steps:steps,idx:0,answers:{},selected:null,confirmed:false,
-    attemptNumber:mode==="exam"&&!hasOfficialExam?1:startAttempts[mode]+1,
+    boostInfo:boostInfo,boostSummary:null,
+    attemptNumber:mode==="boost"?boostState().count+1:
+      mode==="exam"&&!hasOfficialExam?1:startAttempts[mode]+1,
     isRetake:mode==="exam"&&hasOfficialExam,
     isMakeupFirst:isMakeupFirst,
-    plays:0,speakScores:{},transcripts:{},selfSel:{},speakMeta:{},recordings:{},spelling:{},
+    plays:0,playsByIdx:{},speakScores:{},transcripts:{},selfSel:{},speakMeta:{},recordings:{},spelling:{},
     writeText:"",checks:[false,false],kwWarned:false,
     showExample:false,startAt:Date.now(),deadline:mode==="exam"?Date.now()+25*60*1000:null,timerId:null,
     recording:false,recognizing:false,recPending:false};
   view="session";render();
-  preloadWeekAudio(wk);
+  preloadWeekAudio(wk);if(boostInfo)preloadWeekAudio(boostInfo.week);
   if(mode==="exam"){
     session.timerId=setInterval(function(){
       var el=$("#timer");if(!el||!session)return;
@@ -2959,6 +3428,7 @@ function startSession(mode){
 function fmtTime(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function stopTimer(){if(session&&session.timerId){clearInterval(session.timerId);session.timerId=null}}
 function stepLabel(step){
+  if(step.boost)return step.boostLabel||"加強複習";
   if(step.kind==="vocab")return "單字表";
   if(step.kind==="spelling")return "拼字輸入";
   var m=sectionMeta(step.section);return m.label;
@@ -2966,11 +3436,15 @@ function stepLabel(step){
 function sessionHTML(){
   var s=session,w=WEEKS[s.week-1],step=s.steps[s.idx];
   var pct=Math.round((s.idx)/s.steps.length*100);
-  var head='<div class="sesshead"><h1>'+(s.mode==="practice"?"週六練習":"週日考試")+'・第 '+s.week+' 週</h1>'+
+  var head='<div class="sesshead"><h1>'+(s.mode==="boost"?"加強上週":s.mode==="practice"?"週六練習":"週日考試")+'・第 '+s.week+' 週</h1>'+
     '<span class="pill '+(s.mode==="practice"?"teal":"coral")+'">'+esc(w.theme)+'</span>'+
     '<span class="pill blue">第 '+(s.idx+1)+' / '+s.steps.length+' 步</span>'+
-    (s.mode==="exam"?(s.isRetake?'<span class="pill coral">重考（不計排名）・本週考試第 '+s.attemptNumber+' 次</span>':s.isMakeupFirst?'<span class="pill coral">補考・算第一次考試（計入排名）</span>':'<span class="pill coral">第一次考試（計入排名）</span>'):
+    (s.mode==="boost"?'<span class="pill" style="background:var(--purple-bg);color:var(--purple)">加強第 '+s.attemptNumber+' 次・不計排名・不算考試次數</span>':
+     s.mode==="exam"?(s.isRetake?'<span class="pill coral">重考（不計排名）・本週考試第 '+s.attemptNumber+' 次</span>':s.isMakeupFirst?'<span class="pill coral">補考・算第一次考試（計入排名）</span>':'<span class="pill coral">第一次考試（計入排名）</span>'):
       '<span class="pill teal">本週練習第 '+s.attemptNumber+' 次</span>')+
+    (step.boost?'<span class="pill" style="background:var(--purple-bg);color:var(--purple)">'+
+      (step.examReview?"上週同類型確認・不計分":step.boostWarmup?"暖身複習上週・不計分":"加強複習")+
+      '・'+esc(step.boostLabel||"")+'</span>':"")+
     (s.mode==="exam"?'<span class="pill timer" id="timer">'+icon("clock",18)+' 剩餘 '+fmtTime(Math.max(0,s.deadline-Date.now()))+'</span>':"")+
     '<button class="btn" style="margin-left:auto;min-height:48px" data-action="leave">離開</button></div>'+
     '<div class="progressbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>';
@@ -2983,7 +3457,7 @@ function sessionHTML(){
 function vocabHTML(w){
   var wrong=activeWrong().slice(0,5),warm="";
   if(wrong.length){
-    warm='<div class="warmup"><h3>先暖身：之前的錯字</h3><p>點喇叭聽發音，跟著唸一次。記住了就按「我記住了」，它會離開錯字本。</p><div class="warmchips">'+
+    warm='<div class="warmup"><h3>先暖身：之前的錯字</h3><p>點喇叭聽發音，跟著唸一次。記住了就按「我記住了」，連續答對兩次才會離開錯字本。</p><div class="warmchips">'+
       wrong.map(function(x){
         return '<span class="warmchip"><button style="background:none;border:none;padding:8px 2px;min-height:44px;font:inherit;font-weight:900;color:inherit" data-action="speak" data-text="'+escAttr(x.word)+'">'+esc(x.word)+'</button><span class="zh">'+esc(x.zh)+'</span>'+
         '<button class="iconbtn" aria-label="播放 '+escAttr(x.word)+'" data-action="speak" data-text="'+escAttr(x.word)+'">'+icon("speaker",20)+'</button>'+
@@ -3017,12 +3491,14 @@ function vocabHTML(w){
 }
 function mcqHTML(step){
   var s=session,q=step.q,type=q[0],meta=sectionMeta(step.section);
+  var practiceLike=s.mode==="practice"||s.mode==="boost";
+  var playsHere=(s.playsByIdx&&s.playsByIdx[s.idx])||0;
   var typeLabel=type==="L"?"聽力題":(type==="G"?"文法題":"閱讀題");
   var stimulus="";
   if(type==="L"){
     var maxPlays=s.mode==="exam"?3:99;
     stimulus='<div class="listenbox"><button class="playbtn" aria-label="播放聽力" data-action="play-audio">'+icon("speaker",44)+'</button>'+
-      '<div class="hint">點大按鈕聽標準美式對話／廣播（慢速），再選答案'+(s.mode==="exam"?"（考試最多聽 3 次，已聽 "+s.plays+" 次）":"（可重播，已聽 "+s.plays+" 次）")+'</div>'+
+      '<div class="hint">點大按鈕聽標準美式對話／廣播（慢速），再選答案'+(s.mode==="exam"?"（考試最多聽 3 次，已聽 "+playsHere+" 次）":"（可重播，已聽 "+playsHere+" 次）")+'</div>'+
       '<button class="speakbtn" data-action="play-audio">'+icon("play",18)+' 再聽一次</button></div>';
   }else if(q[1]){
     stimulus='<div class="passage">'+esc(q[1])+'</div>';
@@ -3037,7 +3513,7 @@ function mcqHTML(step){
       (hasNaturalAudio(opt)?'<button class="spk" aria-label="播放選項 '+LETTERS[oi]+'" data-action="speak" data-text="'+escAttr(opt)+'">'+icon("speaker",22)+'</button>':"")+'</div>';
   }).join("");
   var feedback="";
-  if(s.confirmed&&s.mode==="practice"){
+  if(s.confirmed&&practiceLike){
     var ok=s.selected===q[5];
     if(ok){
       feedback='<div class="feedback good"><h3>'+icon("check",22)+' 答對了，很棒！</h3>'+
@@ -3054,9 +3530,9 @@ function mcqHTML(step){
     }
   }
   var actions="";
-  if(s.mode==="practice"){
+  if(practiceLike){
     actions=s.confirmed
-      ? '<button class="btn primary grow" data-action="next-step">'+(s.idx===s.steps.length-1?"看練習結果":"下一步")+' '+icon("arrow",20)+'</button>'
+      ? '<button class="btn primary grow" data-action="next-step">'+(s.idx===s.steps.length-1?(s.mode==="boost"?"看加強結果":"看練習結果"):"下一步")+' '+icon("arrow",20)+'</button>'
       : '<button class="btn primary grow" data-action="confirm-answer" '+(s.selected===null?"disabled":"")+'>確認答案</button>';
   }else{
     actions=(s.idx>0&&session.steps[s.idx-1].kind==="mcq"?'<button class="btn" data-action="prev-step">上一題</button>':"")+
@@ -3133,6 +3609,7 @@ function spellingDiffHTML(target,typed){
 }
 function spellingHTML(step){
   var s=session,st=spellingState(s.idx);
+  var practiceLike=s.mode==="practice"||s.mode==="boost";
   var letters=step.word.replace(/\s/g,"").length;
   var maxPlays=s.mode==="exam"?3:99;
   var listenFirst=step.spellNo%2===0;
@@ -3142,7 +3619,7 @@ function spellingHTML(step){
       feedback='<div class="feedback good"><h3>'+icon("check",22)+' '+
         (st.attempts===1?"第一次就拼對了，太棒了！":"改對了，很好！")+'</h3>'+
         '<div class="row"><b>'+esc(step.word)+'</b>（'+esc(step.zh)+'）'+
-        (st.attempts>1?"<br>第一次拼錯，這個字會進錯字本再複習；這題拿部分分。":"")+'</div>'+
+        (st.attempts>1?"<br>第一次拼錯，這個字會留在錯字本再複習"+(s.mode==="boost"||step.boost?"（連續答對兩次才畢業）":"；這題拿部分分")+"。":"")+'</div>'+
         '<button class="speakbtn" data-action="spell-listen">'+icon("speaker",17)+' 再聽一次發音</button></div>';
     }else{
       feedback='<div class="feedback bad"><h3>'+icon("x",22)+' '+
@@ -3156,11 +3633,12 @@ function spellingHTML(step){
     }
   }
   return '<section class="qcard"><div class="qtype"><span class="pill teal">'+icon("pen",18)+
-    ' 拼字輸入 Spelling</span><span>第 '+step.spellNo+' / '+step.spellTotal+' 題・計入寫作分數（拼字占寫作 40%）</span></div>'+
+    ' 拼字輸入 Spelling</span><span>第 '+step.spellNo+' / '+step.spellTotal+' 題・'+
+    (step.boost?"加強複習，不計分，第一次拼對才算連續答對":"計入寫作分數（拼字占寫作 40%）")+'</span></div>'+
     '<div class="spellbox"><div class="spellzh">'+esc(step.zh)+'</div>'+
     '<div class="spellhint">'+(listenFirst?"先點喇叭聽發音，再用平板鍵盤拼出英文單字。":"看中文意思，也可以點喇叭聽發音，再拼出英文單字。")+
     '<br>共 '+letters+' 個字母'+(step.word.indexOf(" ")>=0?"（兩個字，中間空一格）":"")+
-    (s.mode==="practice"?"・第一個字母是「"+esc(step.word.charAt(0))+"」":"")+
+    (s.mode==="practice"&&!step.boost?"・第一個字母是「"+esc(step.word.charAt(0))+"」":"")+
     '<br>例句意思：'+esc(step.exampleZh)+'</div>'+
     '<div class="btnrow" style="justify-content:center"><button class="btn primary" data-action="spell-listen" '+
     (st.plays>=maxPlays?"disabled":"")+'>'+icon("speaker",22)+' 聽發音（自然慢速美式）'+
@@ -3172,11 +3650,11 @@ function spellingHTML(step){
     '<button class="btn teal" data-action="spell-check" id="spellCheckBtn" '+
     ((st.done||!st.input.trim())?"disabled":"")+'>'+(st.attempts===0?"檢查拼字":"再檢查一次")+'</button></div>'+
     '<p style="color:var(--muted);font-weight:700;line-height:1.65">'+
-    (s.mode==="practice"?"第一次拼對拿滿分；拼錯會標出哪個字母錯，可以再試一次（第二次拼對拿部分分）。拼錯的字會自動進錯字本。":
+    (practiceLike?(step.boost?"第一次拼對才算答對；拼錯會標出哪個字母錯，可以再試一次改對，但連續答對次數會歸零。":"第一次拼對拿滿分；拼錯會標出哪個字母錯，可以再試一次（第二次拼對拿部分分）。拼錯的字會自動進錯字本。"):
       "考試每題只檢查一次，發音最多聽 3 次。拼錯的字會自動進錯字本。")+'</p>'+
     feedback+
     '<div class="btnrow"><button class="btn '+(s.mode==="exam"?"coral":"primary")+' grow" data-action="next-step" '+
-    (st.done?"":"disabled")+'>'+(st.done?"下一步":"先完成這一題拼字")+' '+icon("arrow",20)+'</button></div></section>';
+    (st.done?"":"disabled")+'>'+(st.done?(s.idx===s.steps.length-1?(s.mode==="boost"?"看加強結果":"下一步"):"下一步"):"先完成這一題拼字")+' '+icon("arrow",20)+'</button></div></section>';
 }
 function checkSpelling(){
   var s=session;if(!s)return;
@@ -3407,7 +3885,7 @@ var VERB_BASES={},FORM_TO_VERB={};
   });
 })();
 var ADJECTIVES=wordSet("happy sad tired hungry thirsty busy free good bad great nice kind friendly shy nervous excited interested interesting important difficult easy hard fun funny beautiful big small tall short long young old new healthy strong weak fast slow hot cold warm cool sunny rainy cloudy delicious careful quiet loud clean dirty safe dangerous ready sure sorry glad proud grateful patient confident popular famous useful special different same right wrong true full empty early late better best worse worst careful helpful wonderful amazing fantastic excellent perfect lovely pretty cute sweet sour salty spicy fresh soft hard rough smooth bright dark light heavy strong weak rich poor cheap expensive free busy quiet noisy crowded empty full open closed sick well fine okay ok fine angry afraid alone awake asleep alive dead hungry thirsty sleepy awake ready able unable willing lucky unlucky careful careless polite rude brave strong weak smart silly serious funny boring exciting surprising amazing tired rested relaxed worried surprised shocked pleased satisfied disappointed interested bored confused embarrassed proud ashamed jealous lonely homesick");
-var COUNTABLE_NOUNS=wordSet("student teacher friend book dog cat school club subject class lesson day week month year bag pencil pen desk chair room house family brother sister mother father parent child person city country place park store shop restaurant library museum beach mountain river lake tree flower animal bird apple banana egg cake sandwich bottle cup box game song movie story picture photo question answer word sentence idea plan goal dream habit meal snack vegetable robot computer phone bike bus train car ticket map journey trip holiday weekend morning afternoon evening night hour minute team player coach trophy community neighbor volunteer problem skill experience opportunity opinion example way thing kind part group member subject club team class grade test quiz exam homework assignment project presentation speech competition race match concert festival party birthday gift letter email message password device screen platform station airport hotel market garden kitchen bedroom bathroom office hospital bank post office zoo farm forest island village town bridge road street corner building apartment floor door window table bed sofa clock watch key toy ball doll kite umbrella hat shoe shirt dress skirt pants jacket coat glove scarf sock dress uniform backpack notebook dictionary ruler eraser marker crayon scissors glue paper card board game puzzle robot machine camera video photo picture painting drawing song dance story poem novel comic magazine newspaper website app program file folder");
+var COUNTABLE_NOUNS=wordSet("student teacher friend classmate teammate roommate report article channel website book dog cat school club subject class lesson day week month year bag pencil pen desk chair room house family brother sister mother father parent child person city country place park store shop restaurant library museum beach mountain river lake tree flower animal bird apple banana egg cake sandwich bottle cup box game song movie story picture photo question answer word sentence idea plan goal dream habit meal snack vegetable robot computer phone bike bus train car ticket map journey trip holiday weekend morning afternoon evening night hour minute team player coach trophy community neighbor volunteer problem skill experience opportunity opinion example way thing kind part group member subject club team class grade test quiz exam homework assignment project presentation speech competition race match concert festival party birthday gift letter email message password device screen platform station airport hotel market garden kitchen bedroom bathroom office hospital bank post office zoo farm forest island village town bridge road street corner building apartment floor door window table bed sofa clock watch key toy ball doll kite umbrella hat shoe shirt dress skirt pants jacket coat glove scarf sock dress uniform backpack notebook dictionary ruler eraser marker crayon scissors glue paper card board game puzzle robot machine camera video photo picture painting drawing song dance story poem novel comic magazine newspaper website app program file folder");
 var UNCOUNTABLE_NOUNS=wordSet("water milk juice rice bread sugar salt money homework information advice furniture music food energy time weather traffic luggage pollution knowledge fun work English math science history geography art homework housework paperwork equipment machinery scenery poetry research evidence progress health happiness love peace freedom nature air rain snow wind sunshine electricity plastic paper glass wood metal gold silver oil gas coffee tea soup salad fruit meat fish chicken pork beef cheese butter jam honey flour");
 var PLURAL_TO_SINGULAR={children:"child",people:"person",men:"man",women:"woman",feet:"foot",teeth:"tooth",mice:"mouse",geese:"goose",leaves:"leaf",lives:"life",wives:"wife",knives:"knife",potatoes:"potato",tomatoes:"tomato",heroes:"hero",classes:"class",boxes:"box",watches:"watch",buses:"bus",babies:"baby",cities:"city",stories:"story",families:"family",countries:"country",activities:"activity",hobbies:"hobby",subjects:"subject",friends:"friend",students:"student",teachers:"teacher",books:"book",dogs:"dog",cats:"cat",schools:"school",clubs:"club",lessons:"lesson",days:"day",weeks:"week",years:"year",bags:"bag",pencils:"pencil",rooms:"room",houses:"house",brothers:"brother",sisters:"sister",parents:"parent",places:"place",parks:"park",stores:"store",shops:"shop",libraries:"library",beaches:"beach",mountains:"mountain",rivers:"river",lakes:"lake",trees:"tree",flowers:"flower",animals:"animal",birds:"bird",apples:"apple",bananas:"banana",eggs:"egg",cakes:"cake",bottles:"bottle",cups:"cup",games:"game",songs:"song",movies:"movie",pictures:"picture",photos:"photo",questions:"question",answers:"answer",words:"word",sentences:"sentence",ideas:"idea",plans:"plan",goals:"goal",dreams:"dream",habits:"habit",meals:"meal",snacks:"snack",vegetables:"vegetable",robots:"robot",computers:"computer",phones:"phone",bikes:"bike",trains:"train",cars:"car",tickets:"ticket",maps:"map",journeys:"journey",trips:"trip",holidays:"holiday",weekends:"weekend",mornings:"morning",afternoons:"afternoon",evenings:"evening",nights:"night",hours:"hour",minutes:"minute",teams:"team",players:"player",coaches:"coach",neighbors:"neighbor",volunteers:"volunteer",problems:"problem",skills:"skill",experiences:"experience",opportunities:"opportunity",opinions:"opinion",examples:"example",ways:"way",things:"thing",kinds:"kind",parts:"part",groups:"group",members:"member",shoes:"shoe",socks:"sock",gloves:"glove",toys:"toy",balls:"ball",keys:"key",doors:"door",windows:"window",tables:"table",chairs:"chair",desks:"desk",beds:"bed",clocks:"clock",watches:"watch",cameras:"camera",videos:"video",paintings:"painting",drawings:"drawing",poems:"poem",novels:"novel",comics:"comic",magazines:"magazine",newspapers:"newspaper",websites:"website",apps:"app",files:"file",folders:"folder",fruits:"fruit",fish:"fish",sheep:"sheep",deer:"deer"};
 function pluralOf(noun){
@@ -3431,6 +3909,10 @@ function singularOf(word){
 }
 function isPluralNoun(word){
   if(!word)return false;
+  if(/^(news|physics|mathematics|math|class|bus|gas|yes|always|this|is|has|does)$/.test(word))
+    return false;
+  if(/^(classmates|teammates|roommates|parents|students|teachers|friends|brothers|sisters|cousins|neighbors|volunteers|members|players|coaches|children|people|men|women)$/.test(word))
+    return true;
   if(PLURAL_TO_SINGULAR[word]&&word!=="fish"&&word!=="sheep"&&word!=="deer")return true;
   var sing=singularOf(word);
   return sing!==word&&(COUNTABLE_NOUNS[sing]||PLURAL_TO_SINGULAR[word]);
@@ -3692,6 +4174,49 @@ function correctSentence(original,sentenceIndex){
       idx=findSeq(rule[0]);
     }
   });
+  /* news friends → new friends：news 是「新聞」，形容詞「新的」是 new */
+  for(i=0;i<tokens.length-1;i++){
+    if(wordAt(i)==="news"&&
+      (isPluralNoun(wordAt(i+1))||COUNTABLE_NOUNS[wordAt(i+1)])&&
+      !/^(report|reports|article|articles|story|stories|paper|papers|channel|channels|website|websites)$/.test(wordAt(i+1)))
+      replace(i,"new","「新的」是形容詞 new；news 是「新聞」，不能放在名詞前面當形容詞。","用字搭配");
+  }
+  /* classmates is asked me / is called me：主動句不要加 be，
+     be + 過去分詞 + 受詞代名詞通常是想說「他們問我／叫我」 */
+  for(i=tokens.length-3;i>=0;i--){
+    if(/^(am|is|are|was|were)$/.test(wordAt(i))&&
+      FORM_TO_VERB[wordAt(i+1)]&&
+      (FORM_TO_VERB[wordAt(i+1)].kind==="pp"||
+       verbForms(FORM_TO_VERB[wordAt(i+1)].base).pp===wordAt(i+1))&&
+      /^(me|him|her|us|them)$/.test(wordAt(i+2))){
+      remove(i,"這裡是主動句（他們"+wordAt(i+1)+"我），不要加 be 動詞；be + 過去分詞是被動，後面不能直接接 me。");
+    }
+  }
+  /* 語序：usually in school sleep → usually sleep at school
+     頻率副詞後面先放動詞，再放地點 */
+  for(i=0;i<tokens.length-3;i++){
+    if(!/^(usually|always|often|sometimes|never|rarely)$/.test(wordAt(i)))continue;
+    var prepIdx=i+1;
+    if(!/^(in|at|on)$/.test(wordAt(prepIdx)))continue;
+    var nounIdx=prepIdx+1,hasThe=false;
+    if(wordAt(nounIdx)==="the"){hasThe=true;nounIdx++}
+    var verbIdx=nounIdx+1;
+    if(!isWord(nounIdx)||!VERB_BASES[wordAt(verbIdx)])continue;
+    var afterVerb=wordAt(verbIdx+1);
+    if(afterVerb&&!/^(every|on|in|at|with|after|before|because|and|but)$/.test(afterVerb))continue;
+    var prep=wordAt(prepIdx),place=wordAt(nounIdx);
+    if(prep==="in"&&place==="school")prep="at";
+    replacePhrase(i,verbIdx-i+1,
+      wordAt(i)+" "+wordAt(verbIdx)+" "+prep+(hasThe?" the":"")+" "+place,
+      "英文語序是頻率副詞 + 動詞 + 地點："+wordAt(i)+" "+wordAt(verbIdx)+" "+prep+" "+place+"。","文法");
+    break;
+  }
+  /* sleep/study in school → at school（in class 是固定說法不動） */
+  for(i=0;i<tokens.length-1;i++){
+    if(wordAt(i)==="in"&&wordAt(i+1)==="school"&&!COUNTABLE_NOUNS[wordAt(i+2)]&&
+      !isPluralNoun(wordAt(i+2)))
+      replace(i,"at","「在學校」說 at school；in school 是「在學／就讀」的意思。","用字搭配");
+  }
   /* arrive to / interested on / good in subject / in Monday / at morning */
   for(i=0;i<tokens.length-1;i++){
     w=wordAt(i);next=wordAt(i+1);
@@ -3947,6 +4472,8 @@ function correctSentence(original,sentenceIndex){
     if(subjStart&&/^(my|the|these|those|his|her|our|their|your)$/.test(w)&&isPluralNoun(next)&&
       FORM_TO_VERB[wordAt(i+2)]&&FORM_TO_VERB[wordAt(i+2)].kind==="s")
       replace(i+2,FORM_TO_VERB[wordAt(i+2)].base,"主詞是複數名詞，動詞用原形，不加 -s。");
+    if(subjStart&&isPluralNoun(w)&&FORM_TO_VERB[next]&&FORM_TO_VERB[next].kind==="s")
+      replace(i+1,FORM_TO_VERB[next].base,"主詞是複數，動詞用原形，不加 -s。");
     if(i===0&&FORM_TO_VERB[w]&&FORM_TO_VERB[w].kind==="ing"&&VERB_BASES[next]&&next!=="be")
       replace(i+1,verbForms(next).s,"動名詞當主詞是單數，動詞加 -s／-es。");
   }
@@ -4140,13 +4667,58 @@ function correctSentence(original,sentenceIndex){
   return {original:original,corrected:joinTokens(tokens),
     correctedHTML:tokensHTML(tokens),changes:changes,tokens:tokens};
 }
+function writingWarnings(corrected){
+  var warnings=[],words=essayTokens(corrected);
+  var text=" "+words.join(" ")+" ";
+  if(/\b(am|is|are|was|were)\s+\w+(ed|en)\s+(me|him|her|us|them)\b/.test(text))
+    warnings.push("be 動詞 + 過去分詞 + me／him／her 可能是被動誤用，請確認是誰做這個動作");
+  words.forEach(function(w,i){
+    if(w==="news"&&isPluralNoun(words[i+1])&&
+      !/^(reports|articles|stories|papers|channels|websites)$/.test(words[i+1]||""))
+      warnings.push("news 後面接複數名詞，可能是想寫 new（新的）");
+  });
+  if(/\b(usually|always|often|sometimes|never)\s+(in|at|on)\s+(the\s+)?\w+\s+\w+\b/.test(text))
+    warnings.push("頻率副詞後面先放地點再放動詞，語序可能要改成副詞 + 動詞 + 地點");
+  words.forEach(function(w,i){
+    if(isPluralNoun(w)&&(words[i+1]==="is"||words[i+1]==="was"))
+      warnings.push("複數主詞「"+w+"」後面要用 are／were");
+  });
+  var hasVerb=words.some(function(w){
+    return VERB_BASES[w]||FORM_TO_VERB[w]||
+      /^(am|is|are|was|were|can|could|will|would|should|must|have|has|had|do|does|did)$/.test(w)});
+  if(words.length>=4&&!hasVerb)warnings.push("這句好像缺動詞");
+  var known=knownWords();
+  var properWords={};
+  corrected.replace(/[A-Za-z][A-Za-z'-]*/g,function(token,offset){
+    var before=corrected.slice(0,offset).trim();
+    if(/[A-Z]/.test(token.slice(1))||
+      (/^[A-Z]/.test(token)&&before&&!/[.!?]$/.test(before)))
+      properWords[token.toLowerCase()]=true;
+    return token;
+  });
+  words.forEach(function(w){
+    if(w.length>=5&&!known[w]&&!MISSPELLINGS[w]&&!properWords[w]&&!/^[0-9]/.test(w)&&
+      warnings.indexOf("「"+w+"」不在常用字表，拼字請再確認")<0)
+      warnings.push("「"+w+"」不在常用字表，拼字請再確認");
+  });
+  return warnings;
+}
 function analyzeWriting(text,keywords){
-  var sentences=splitSentences(text).map(function(s,i){return correctSentence(s,i)});
-  var allChanges=[];
-  sentences.forEach(function(s){allChanges=allChanges.concat(s.changes)});
+  var sentences=splitSentences(text).map(function(s,i){
+    var result=correctSentence(s,i);
+    result.warnings=writingWarnings(result.corrected);
+    return result;
+  });
+  var allChanges=[],allWarnings=[];
+  sentences.forEach(function(s){
+    allChanges=allChanges.concat(s.changes);
+    (s.warnings||[]).forEach(function(w){
+      if(allWarnings.indexOf(w)<0)allWarnings.push(w)});
+  });
   var byKind={};
   allChanges.forEach(function(c){byKind[c.kind]=(byKind[c.kind]||0)+1});
   return {sentences:sentences,changes:allChanges,changeCount:allChanges.length,
+    warnings:allWarnings,warningCount:allWarnings.length,
     byKind:byKind,fullText:sentences.map(function(s){return s.corrected}).join(" "),
     keywordReview:keywordReview(text,keywords||[],sentences)};
 }
@@ -4291,12 +4863,18 @@ function writingExplainHTML(opts){
       analysis.sentences.map(function(s,i){
         var badge=s.changes.length?
           '<span class="badge warn">修正 '+s.changes.length+' 處</span>':
-          '<span class="badge ok">這句正確，不用改</span>';
+          (s.warnings&&s.warnings.length?
+            '<span class="badge warn">可能還要修正，請家長一起看</span>':
+            '<span class="badge ok">系統檢查這句不用改</span>');
         var changes=s.changes.length?
           '<ul class="change-list">'+s.changes.map(function(c){
             return '<li><b>'+esc(c.from)+' → '+esc(c.to)+'</b>（'+esc(c.kind)+'）'+esc(c.reason)+'</li>';
-          }).join("")+'</ul>':
-          '<p style="color:var(--good);font-weight:800;margin:8px 0 0">文法、拼字和標點都正確，很好。</p>';
+          }).join("")+
+          (s.warnings&&s.warnings.length?s.warnings.map(function(w){
+            return '<li><b>可能還要修正</b>'+esc(w)+'</li>'}).join(""):"")+'</ul>':
+          (s.warnings&&s.warnings.length?
+            '<p style="color:var(--bad);font-weight:800;margin:8px 0 0">系統沒有自動改這句，但可能有問題：'+esc(s.warnings.join("；"))+'。這句不要當成完全正確，請家長陪她一起改。</p>':
+            '<p style="color:var(--good);font-weight:800;margin:8px 0 0">系統檢查文法、拼字和標點都沒有發現錯誤。</p>');
         return '<div class="sentence-fix"><div class="head"><span>第 '+(i+1)+' 句</span>'+badge+'</div>'+
           '<div class="orig"><span class="rowlab">她寫的原句</span>'+esc(s.original)+'</div>'+
           '<div class="corr"><span class="rowlab">正確句</span>'+s.correctedHTML+'</div>'+
@@ -4333,7 +4911,9 @@ function writingExplainHTML(opts){
         '<p>'+(checksKnown?"寫完勾了 "+opts.checksCount+" / 2 項自我檢查（回答題目、檢查時態標點）。":
           "這是舊紀錄，當時沒有保存自我檢查勾了幾項，所以這一小項已包含在上面的短文分裡，不另外拆。之後的紀錄會逐項顯示。")+'</p></div>'+
       '<div class="subscore"><div class="l">文法正確度（另外呈現）</div><div class="v">'+analysis.changeCount+' 處修正</div>'+
-        '<p>'+(analysis.changeCount?("正確版共修正 "+kindText+"。"):"沒有需要修正的地方，寫得很正確。")+
+        '<p>'+(analysis.changeCount?("正確版共修正 "+kindText+"。"):
+          analysis.warningCount?("系統沒有自動修正，但有 "+analysis.warningCount+" 處可能有問題（"+esc(analysis.warnings.join("；"))+"），不要當成 0 處正確。"):
+          "系統檢查沒有發現需要修正的地方。")+
         '寫作分數照左邊公式算，文法錯誤不重複扣分；家長判讀時，分數和下面的正確版要一起看。</p></div>'+
     '</div>'+
     sentenceHTML+kwHTML+
@@ -4347,7 +4927,11 @@ function writingCardTextLines(mode,writeText,keywords){
     "寫作正確版（保留她原意，只改錯誤）："+analysis.fullText,
     "寫作需要修正："+analysis.changeCount+" 處"+
       (analysis.changeCount?"（"+Object.keys(analysis.byKind).map(function(k){
-        return k+" "+analysis.byKind[k]+" 處"}).join("、")+"）":"，寫得很正確")];
+        return k+" "+analysis.byKind[k]+" 處"}).join("、")+"）":
+       analysis.warningCount?"，系統未自動修正但可能有問題，不要當成 0 處正確":
+       "，系統檢查未發現錯誤")];
+  if(analysis.warningCount)
+    lines.push("寫作可能還要修正："+analysis.warnings.join("；"));
   var kwOk=analysis.keywordReview.filter(function(k){return k.status==="ok"}).length;
   var kwWarn=analysis.keywordReview.filter(function(k){return k.status==="warn"}).length;
   var kwNo=analysis.keywordReview.filter(function(k){return k.status==="no"}).length;
@@ -4391,6 +4975,99 @@ function wordCompareHTML(sentence,transcript){
     (extra.length?'・多唸／唸錯：'+esc(extra.join("、")):"")+
     '<div style="margin-top:8px;line-height:2">'+chips+'</div></div>';
 }
+/* ---------- Azure 專業發音評測用量上限 ----------
+   免費額度每月 5 小時，只用到 80%（4 小時＝240 分鐘）就停，
+   避免和 Azure 後台更新的時間差造成超額。用量在本機依月份
+   累計秒數（代理端若有回傳用量，以較大者為準），每次評測前
+   先檢查：已達上限、或這次加上去會超過上限，就不送專業評測，
+   自動退回免費辨識評分。金鑰不放在頁面裡，專業評測只能經
+   代理端點呼叫（window.__AZURE_PRONUNCIATION_PROXY_URL__ 或
+   meta[name=azure-pronunciation-proxy]），沒設定代理時一律用
+   免費辨識評分，用量顯示照常累計。 */
+var AZURE_FREE_SECONDS=5*3600;
+var AZURE_CAP_SECONDS=Math.floor(AZURE_FREE_SECONDS*0.8); /* 14400 秒＝240 分鐘 */
+var AZURE_USAGE_KEY="toeicBridgeAzureUsageV1";
+function azureMonthKey(d){
+  d=d||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+function azureUsageState(){
+  var month=azureMonthKey(),seconds=0;
+  try{
+    var raw=localStorage.getItem(AZURE_USAGE_KEY);
+    var data=raw?JSON.parse(raw):null;
+    if(data&&data.month===month&&typeof data.seconds==="number"&&data.seconds>0)
+      seconds=Math.min(AZURE_CAP_SECONDS,Math.round(data.seconds));
+  }catch(e){}
+  return {month:month,seconds:seconds,
+    minutes:Math.round(seconds/60*10)/10,
+    capSeconds:AZURE_CAP_SECONDS,capMinutes:AZURE_CAP_SECONDS/60,
+    capReached:seconds>=AZURE_CAP_SECONDS,
+    remainingSeconds:Math.max(0,AZURE_CAP_SECONDS-seconds)};
+}
+function recordAzureUsage(seconds){
+  seconds=Math.max(0,Math.ceil(Number(seconds)||0));
+  var state=azureUsageState();
+  var next=Math.min(AZURE_CAP_SECONDS,state.seconds+seconds);
+  try{
+    localStorage.setItem(AZURE_USAGE_KEY,
+      JSON.stringify({month:state.month,seconds:next}));
+  }catch(e){}
+  return azureUsageState();
+}
+function azureProxyUrl(){
+  try{
+    if(window.__AZURE_PRONUNCIATION_PROXY_URL__)
+      return String(window.__AZURE_PRONUNCIATION_PROXY_URL__);
+    var meta=document.querySelector('meta[name="azure-pronunciation-proxy"]');
+    if(meta&&meta.getAttribute("content"))return meta.getAttribute("content");
+  }catch(e){}
+  return "";
+}
+function azureProfessionalEnabled(){
+  return !!azureProxyUrl()&&!azureUsageState().capReached;
+}
+function azureUsageText(){
+  var u=azureUsageState();
+  if(u.capReached)
+    return "本月專業評測已達80%上限（已用 "+u.minutes+" 分鐘／上限 "+
+      u.capMinutes+" 分鐘），已自動退回免費辨識評分。";
+  return "本月專業評測已用 "+u.minutes+" 分鐘（上限 "+u.capMinutes+
+    " 分鐘，免費額度 5 小時的 80%）；達上限會自動退回免費辨識評分，不等 Azure 後台更新。";
+}
+function requestAzurePronunciation(blob,durationSec,referenceText){
+  var state=azureUsageState();
+  var est=Math.max(1,Math.ceil(Number(durationSec)||0));
+  if(state.capReached||state.seconds+est>AZURE_CAP_SECONDS){
+    return Promise.reject(new Error("azure-cap"));
+  }
+  var url=azureProxyUrl();
+  if(!url||!blob)return Promise.reject(new Error("azure-no-proxy"));
+  var form=new FormData();
+  form.append("audio",blob,"speaking.webm");
+  form.append("referenceText",referenceText||"");
+  form.append("durationSec",String(est));
+  return fetch(url,{method:"POST",body:form}).then(function(r){
+    /* 代理有回應就代表可能已送 Azure，先把這次秒數記下來，
+       寧可早停也不要超額；代理回傳累計用量時取較大者。 */
+    recordAzureUsage(est);
+    if(!r.ok)throw new Error("azure-http-"+r.status);
+    return r.json();
+  }).then(function(data){
+    if(data&&typeof data.usageSecondsThisMonth==="number"){
+      var local=azureUsageState().seconds;
+      if(data.usageSecondsThisMonth>local)
+        recordAzureUsage(data.usageSecondsThisMonth-local);
+    }
+    var score=data&&(typeof data.score==="number"?data.score:
+      typeof data.accuracyScore==="number"?data.accuracyScore:null);
+    if(score===null)throw new Error("azure-no-score");
+    if(score>1)score=score/100;
+    return {score:Math.max(0,Math.min(1,score)),raw:data,
+      usage:azureUsageState()};
+  });
+}
+
 function speakMeta(idx){
   if(!session.speakMeta[idx])session.speakMeta[idx]={error:"",similarity:null,recognitionError:""};
   return session.speakMeta[idx];
@@ -4518,6 +5195,8 @@ function speakHTML(step){
   var recognizeNote=(canRecognize||micUnavailable)?"":
     '<div class="recmeta">'+esc(recognitionUnavailableNote())+'</div>';
   /* 明確錄音狀態：只有真的拿到錄音資料才顯示成功並啟用回放。 */
+  var azureLine='<div class="recmeta" style="width:100%;text-align:left" role="status">'+
+    esc(meta.azureStatus||azureUsageText())+'</div>';
   var recogStatusHTML='<div class="recstatus" style="width:100%;text-align:left" role="status">'+
     (s.recognizing?"🔴 辨識中…請大聲唸出整句":
      typeof meta.similarity==="number"?"✅ 辨識評分完成・相似度 "+Math.round(meta.similarity*100)+"%・口說分數已寫入":
@@ -4538,7 +5217,7 @@ function speakHTML(step){
     '<p class="bigsentence">'+esc(step.sentence)+'</p><p class="bigsentence-zh">'+esc(step.zh)+'</p>'+
     '<div class="center" style="margin-top:22px">'+
       '<button class="btn primary" data-action="shadow" data-text="'+escAttr(step.sentence)+'" '+((s.recording||s.recognizing)?"disabled":"")+'>'+icon("speaker",22)+' 播放範例（標準美式・慢速）</button>'+
-      recogStatusHTML+recStatusHTML+recognizePanel+recPanel+recognizeNote+
+      recogStatusHTML+recStatusHTML+azureLine+recognizePanel+recPanel+recognizeNote+
       (transcript&&transcript!=="（自我評分）"?'<div class="transcript" style="text-align:left"><b>辨識到的內容：</b>'+esc(transcript)+
         (typeof meta.similarity==="number"?'<br><b>相似度：</b>'+Math.round(meta.similarity*100)+'%'+
           (meta.similarity>=0.85?"，唸得很準！":meta.similarity>=0.6?"，不錯，再唸一次會更好。":"，再聽一次範例，慢慢跟讀。"):"")+'</div>'+
@@ -4556,14 +5235,15 @@ function speakHTML(step){
 function writeHTML(step){
   var s=session,d=step.data;
   var words=wordCount(s.writeText);
-  var target=s.mode==="exam"?"60–90":"50–80";
+  var target=d.miniWords?"30–50":s.mode==="exam"?"60–90":"50–80";
   var usage=keywordUsage(d.keywords,s.writeText);
   var usedCount=usage.filter(Boolean).length;
   var checks=["我有回答題目問的內容，沒有離題","我檢查了動詞時態和句子結尾的標點"].map(function(label,i){
     return '<button class="checkitem'+(s.checks[i]?" on":"")+'" data-action="check-toggle" data-i="'+i+'" aria-pressed="'+s.checks[i]+'">'+
       '<span class="box">'+(s.checks[i]?icon("check",20):"")+'</span><span>'+label+'</span></button>';
   }).join("");
-  return '<section class="qcard"><div class="qtype"><span class="pill teal">'+icon("pen",18)+' 寫作 Writing</span><span>目標 '+target+' 字・寫作分數＝拼字 40%＋短文 60%・交卷後會給基於你寫的內容的正確版本，逐句對照改了哪裡</span></div>'+
+  return '<section class="qcard"><div class="qtype"><span class="pill teal">'+icon("pen",18)+' 寫作 Writing</span><span>目標 '+target+' 字・'+
+    (step.boost?"加強複習，不計分，用上至少 2 個關鍵字":"寫作分數＝拼字 40%＋短文 60%・交卷後會給基於你寫的內容的正確版本，逐句對照改了哪裡")+'</span></div>'+
     '<p class="question" style="margin-bottom:8px">'+esc(d.prompt)+'</p>'+
     '<p style="color:var(--muted);font-weight:700;line-height:1.65;margin:0">'+esc(d.zh)+'</p>'+
     '<p style="font-weight:900;margin:18px 0 4px">關鍵字（點喇叭聽發音，真的寫進短文才會變綠色）</p>'+
@@ -4582,10 +5262,37 @@ function writeHTML(step){
       '</div>'
       :'<div class="btnrow"><button class="btn" data-action="write-example" '+(words>=15?"":"disabled")+'>'+(words>=15?"寫完看範例答案":"先寫至少 15 字，再看範例")+'</button></div>')+
     '<div class="btnrow"><button class="btn '+(s.mode==="exam"?"coral":"primary")+' grow" data-action="submit-write">'+
-      (s.mode==="exam"?"交卷，看考試結果":"完成練習，看結果")+'</button></div></section>';
+      (s.mode==="boost"?"完成加強，看結果":s.mode==="exam"?"交卷，看考試結果":"完成練習，看結果")+'</button></div></section>';
 }
 
 function wordCount(t){return t.trim()?t.trim().split(/\s+/).length:0}
+function finishBoostSession(s){
+  var summary=evaluateBoostSteps(s);
+  var bs=boostState();
+  bs.count+=1;bs.lastDate=todayStr();bs.lastWeek=summary.week;
+  bs.lastRate=summary.rate;store.boost=bs;
+  var speakDetails=s.steps.map(function(step,i){return {step:step,idx:i}})
+    .filter(function(x){return x.step.kind==="speak"})
+    .map(function(x){
+      var rec=s.recordings[x.idx],meta=s.speakMeta[x.idx]||{};
+      var recOk=!!(rec&&rec.blob&&rec.blob.size>0&&rec.duration>0);
+      return {sentence:x.step.sentence,zh:x.step.zh,
+        score:typeof s.speakScores[x.idx]==="number"?s.speakScores[x.idx]:null,
+        similarity:typeof meta.similarity==="number"?meta.similarity:null,
+        transcript:s.transcripts[x.idx]||"",
+        url:recOk?rec.url:null,duration:recOk?rec.duration:null,recorded:recOk};
+    });
+  var saveVerified=saveStore();
+  var back=readJSONKey(profileStorageKey(normalizeNameKey(store.playerName)));
+  saveVerified=!!(saveVerified&&back&&back.boost&&
+    normalizeBoost(back.boost).count===bs.count);
+  lastBoostResult={week:summary.week,total:summary.total,correct:summary.correct,
+    rate:summary.rate,graduated:summary.graduated,remaining:summary.remaining,
+    weakLabel:summary.weakLabel,details:summary.details,
+    boostCount:bs.count,saveVerified:saveVerified,speakDetails:speakDetails,
+    date:todayStr()};
+  session=null;view="boost-result";render();
+}
 function finishSession(timeUp){
 var s=session;if(!s)return;
 if(mediaRecorder&&mediaRecorder.state==="recording"){
@@ -4598,13 +5305,14 @@ stopTimer();stopSpeaking();
 if(s.recognizing&&recognizer)finalizeRecognition(s,s.idx,s.steps[s.idx]);
 recogDone=true;recogClearTimers();
 if(recognizer){try{recognizer.abort()}catch(e){} recognizer=null;}
+if(s.mode==="boost"){finishBoostSession(s);return}
 var mcqs=[],lTot=0,lOk=0,rTot=0,rOk=0,wrongNow=[];
 function addWrong(word,zh){
   if(!wrongNow.some(function(x){return x.word.toLowerCase()===String(word).toLowerCase()}))
     wrongNow.push({word:word,zh:zh});
 }
 s.steps.forEach(function(step,i){
-if(step.kind!=="mcq")return;
+if(step.kind!=="mcq"||step.boost)return;
 var ans=s.answers[i],sel=ans?ans.selected:null,ok=sel===step.q[5];
 mcqs.push({q:step.q,selected:sel,ok:ok,section:step.section});
 if(step.section==="listening"){lTot++;if(ok)lOk++}else{rTot++;if(ok)rOk++}
@@ -4612,7 +5320,7 @@ if(!ok)addWrong(step.q[4][step.q[5]],step.q[6][step.q[5]]);
 });
 /* speaking: average over both sentences; an unscored sentence counts 0 */
 var speakSteps=s.steps.map(function(step,i){return {step:step,idx:i}})
-  .filter(function(x){return x.step.kind==="speak"});
+  .filter(function(x){return x.step.kind==="speak"&&!x.step.boost});
 var speakVals=speakSteps.map(function(x){
   return typeof s.speakScores[x.idx]==="number"?s.speakScores[x.idx]:0;});
 var speakFrac=speakVals.length?speakVals.reduce(function(a,b){return a+b},0)/speakVals.length:0;
@@ -4628,13 +5336,13 @@ var speakDetails=speakSteps.map(function(x){
     blob:recordedOk?rec.blob:null,type:recordedOk?rec.type:null,
     recorded:recordedOk,
     recStatus:recordedOk?"success":"failed",
-    scoreSource:similarityVal!==null?"辨識評分":
-      scoreVal!==null?"自我評分":"未評分"};
+    scoreSource:meta.scoreSource||
+      (similarityVal!==null?"辨識評分":scoreVal!==null?"自我評分":"未評分")};
 });
 /* spelling: 40% of the writing score */
 var spellingDetails=[];
 s.steps.forEach(function(step,i){
-  if(step.kind!=="spelling")return;
+  if(step.kind!=="spelling"||step.boost)return;
   var st=s.spelling[i]||{attempts:0,firstCorrect:null,lastInput:"",score:0};
   spellingDetails.push({word:step.word,zh:step.zh,attempts:st.attempts,
     firstCorrect:st.firstCorrect,lastInput:st.lastInput,score:st.score||0});
@@ -4645,7 +5353,7 @@ var spellingFrac=spellingDetails.length?
 var spellingFirstOk=spellingDetails.filter(function(d){return d.firstCorrect===true}).length;
 /* essay: 60% of writing = length 40% + keywords actually used 40%
    (3 or more = full) + self-checks 20% */
-var writeStep=s.steps.filter(function(step){return step.kind==="write"})[0];
+var writeStep=s.steps.filter(function(step){return step.kind==="write"&&!step.boost})[0];
 var wc=wordCount(s.writeText);
 var usage=keywordUsage(writeStep.data.keywords,s.writeText);
 var kwUsed=usage.filter(Boolean).length;
@@ -4670,24 +5378,23 @@ speaking:{score:Math.round(speakFrac*20),max:20},
 writing:{score:Math.round(writeFrac*20),max:20}};
 total=Math.round(mcqFrac*60+speakFrac*20+writeFrac*20);
 }
-// update wrong words: MCQ misses and first-try spelling misses go in;
-// a first-try spelling success clears a spelling-sourced entry.
+/* 錯字畢業：連續答對兩次才移出錯字本，答錯歸零。暖身／考試
+   同類型題先結算，再算本週主體題目；主體答錯會把剛畢業的字
+   重新放回錯字本。 */
+var boostSummary=evaluateBoostSteps(s);
 mcqs.forEach(function(m){
-var key=m.q[4][m.q[5]];
-if(m.ok){if(store.wrongWords[key])delete store.wrongWords[key];}
-else{
-var cur=store.wrongWords[key]||{zh:m.q[6][m.q[5]],count:0,week:s.week};
-cur.count++;cur.zh=m.q[6][m.q[5]];cur.week=s.week;cur.source="mcq";store.wrongWords[key]=cur;
-}
+  applyWrongWordResult(m.q[4][m.q[5]],m.q[6][m.q[5]],m.ok,s.week,"mcq");
 });
 spellingDetails.forEach(function(d){
-if(d.attempts>0&&d.firstCorrect===false){
-var cur=store.wrongWords[d.word]||{zh:d.zh,count:0,week:s.week};
-cur.count++;cur.zh=d.zh;cur.week=s.week;cur.source="spelling";store.wrongWords[d.word]=cur;
-}else if(d.firstCorrect===true&&store.wrongWords[d.word]&&store.wrongWords[d.word].source==="spelling"){
-delete store.wrongWords[d.word];
-}
+  if(d.attempts>0)
+    applyWrongWordResult(d.word,d.zh,d.firstCorrect===true,s.week,"spelling");
 });
+if(boostSummary&&boostSummary.total){
+  boostSummary.graduated=boostSummary.graduated.filter(function(w){
+    return !store.wrongWords[w]});
+  boostSummary.remaining=activeWrong().map(function(x){
+    return {word:x.word,zh:x.zh,streak:x.streak||0}});
+}else boostSummary=null;
 var keywordDetails=writeStep.data.keywords.map(function(k,i){return {keyword:k,used:usage[i]}});
 if(!store.records[String(s.week)])store.records[String(s.week)]={};
 /* 次數依名字＋週次存本機進度。已有第一次考試紀錄時，之後
@@ -4720,7 +5427,7 @@ durationSec:Math.round((Date.now()-s.startAt)/1000),writingWords:wc,timeUp:!!tim
 playerName:playerName(),answers:mcqs.map(function(m){return m.selected}),
 spellingDetails:spellingDetails,keywordDetails:keywordDetails,writeText:s.writeText,
 checksCount:s.checks.filter(Boolean).length,
-attempts:attemptsAfter,attemptNumber:attemptNumber,
+attempts:attemptsAfter,attemptNumber:attemptNumber,boostSummary:boostSummary,
 isRetake:isRetake,isMakeupFirst:isMakeupFirst,ranked:!isRetake};
 var finishedSlot=isRetake?"examRetake":s.mode;
 store.records[String(s.week)][finishedSlot]=finishedRecord;
@@ -4750,7 +5457,7 @@ try{
 if(navigator.storage&&navigator.storage.persist)
   navigator.storage.persist().catch(function(){});
 var expectedRecs=speakDetails.filter(function(d){return d.blob}).length;
-lastResult={mode:s.mode,week:s.week,total:total,sections:sections,mcqs:mcqs,
+lastResult={mode:s.mode,week:s.week,total:total,sections:sections,mcqs:mcqs,boostSummary:boostSummary,
 attempts:attemptsAfter,attemptNumber:attemptNumber,isRetake:isRetake,
 isMakeupFirst:isMakeupFirst,saveVerified:saveVerified,
 backupVerified:backupVerified,storageReliable:storageReliable(),
@@ -4901,7 +5608,9 @@ uploadButtonHTML("result")+uploadStepsHTML()+
 '<div class="btnrow"><button class="btn primary grow" data-action="nav" data-view="history">🎧 看結果歷史・回放錄音</button>'+
 '<button class="btn grow" data-action="open-score-card" data-source="result">預覽分數卡文字</button></div></section>'+
 '<section class="sections">'+secCards+'</section>'+
-readingCard+writingCard+
+ (r.boostSummary?boostSummaryHTML(r.boostSummary,
+   r.mode==="exam"?"上週錯題同類型確認結果（不計分）":"暖身複習上週結果（不計分）"):"")+
+ readingCard+writingCard+
 '<section class="card"><h2>這次的錯字</h2><p class="sub">點發音跟讀，把錯字變成記住的字。</p>'+wrongHTML+'</section>'+
 '<section class="card"><h2>拼字輸入檢討</h2><p class="sub">紅色字母是拼錯的地方；拼錯的字已自動進錯字本，下次練習先暖身。</p>'+spellingReview+'</section>'+
 '<section class="card"><h2>口說錄音回放</h2><p class="sub">回放自己的聲音，再聽範例比對。錄音已保存在這台裝置的「結果歷史」，關掉頁面、隔天打開還能聽，家長之後回來也能回放。</p>'+
@@ -5307,13 +6016,15 @@ if(weak)lines.push("下週加強重點："+sectionMeta(weak).label);
 return lines.join("\n");
 }
 function wrongHTML(){
+  /* 錯字本顯示連續答對進度，兩次畢業 */
 var wrong=activeWrong();
 if(!wrong.length)return '<section class="card"><h2>錯字本</h2><div class="empty">錯字本是空的，太棒了！<br>選擇題答錯、拼字拼錯的單字會自動收集到這裡，下次練習先暖身複習。</div>'+
 '<div class="btnrow"><button class="btn primary grow" data-action="nav" data-view="home">回首頁</button></div></section>';
-return '<section class="card"><h2>錯字本（'+wrong.length+' 個）</h2><p class="sub">點喇叭聽發音，跟著唸三次。真的記住了再按「我記住了」移除；之後又答錯會再回來。</p>'+
+return '<section class="card"><h2>錯字本（'+wrong.length+' 個）</h2><p class="sub">點喇叭聽發音，跟著唸三次。連續答對兩次才畢業移出；按「我記住了」算答對一次，答錯連續次數歸零。也可以到首頁「加強上週」用拼字＋選擇複習。</p>'+
 '<div class="wronglist">'+wrong.map(function(x){
 return '<div class="optword"><button class="en" style="background:none;border:none;padding:8px 2px;min-height:44px;color:inherit;text-align:left" data-action="speak" data-text="'+escAttr(x.word)+'">'+esc(x.word)+'</button><span class="zh">'+esc(x.zh)+'・錯 '+x.count+' 次・第 '+x.week+' 週</span>'+
 '<button class="iconbtn" aria-label="播放 '+escAttr(x.word)+'" data-action="speak" data-text="'+escAttr(x.word)+'">'+icon("speaker",20)+'</button>'+
+'<span class="zh">連續答對 '+(x.streak||0)+'／2</span>'+
 '<button class="btn" style="min-height:48px;padding:8px 16px" data-action="warm-got" data-word="'+escAttr(x.word)+'">我記住了</button></div>';
 }).join("")+'</div></section>';
 }
@@ -5406,39 +6117,52 @@ function publicLeaderboardHTML(){
     return b.total-a.total||((b.improvement==null?-999:b.improvement)-(a.improvement==null?-999:a.improvement))||
       ((b.listening||0)-(a.listening||0));
   };
-  var rankedList=PUBLIC_LEADERBOARD.entries.filter(function(e){return e.ranked!==false})
-    .sort(byScore);
-  var unrankedList=PUBLIC_LEADERBOARD.entries.filter(function(e){return e.ranked===false})
-    .sort(byScore);
-  var list=rankedList.concat(unrankedList);
   var medals=["🥇","🥈","🥉"];
-  var body=list.length?
-    '<div class="ranklist">'+list.map(function(e,i){
-      var isRanked=e.ranked!==false,rankIdx=rankedList.indexOf(e);
-      var meta=[];
-      if(e.week)meta.push("第 "+e.week+" 週"+(e.mode==="practice"?"（週六練習）":"（週日考試）"));
-      if(e.attempts)meta.push(attemptsShortLabel(e.attempts));
-      if(!isRanked)meta.push("重考（不計排名）");
-      else if(e.attempts&&e.attempts.exam>1)meta.push("重考不計排名，以第一次考試為準");
-      if(e.date)meta.push(e.date);
-      if(e.listening!=null)meta.push("聽力 "+e.listening+(e.listeningMax!=null?"/"+e.listeningMax:""));
-      if(e.speaking!=null)meta.push("口說 "+e.speaking+(e.speakingMax!=null?"/"+e.speakingMax:""));
-      if(e.reading!=null)meta.push("閱讀 "+e.reading+(e.readingMax!=null?"/"+e.readingMax:""));
-      if(e.writing!=null)meta.push("寫作 "+e.writing+(e.writingMax!=null?"/"+e.writingMax:""));
-      if(e.streakWeeks!=null)meta.push("連續練習 "+e.streakWeeks+" 週");
-      if(e.wrongCount!=null)meta.push("錯字 "+e.wrongCount+" 個");
-      if(e.improvement!=null)meta.push("進步 "+(e.improvement>=0?"+":"")+e.improvement+" 分");
-      return '<div class="rankrow'+(isRanked&&rankIdx===0?" first":"")+'">'+
-        '<div class="rankmedal" aria-label="'+(isRanked?"第 "+(rankIdx+1)+" 名":"不計排名")+'">'+
-          (isRanked?(medals[rankIdx]||(rankIdx+1)):"—")+'</div>'+
-        '<div><div class="rankname">'+esc(e.name)+'</div><div class="rankmeta">'+esc(meta.join("・"))+'</div></div>'+
-        '<div class="rankscore"><div class="v">'+e.total+'</div><div class="l">'+
-          (isRanked?"總分 ":"重考分數・不計排名 ")+
-          starsText(typeof e.stars==="number"?e.stars:starsFor(e.total))+'</div></div></div>';
-    }).join("")+'</div>':
+  function rowHTML(e,rankIdx,isRanked){
+    var meta=[];
+    if(e.week)meta.push("第 "+e.week+" 週");
+    if(e.attempts)meta.push(attemptsShortLabel(e.attempts));
+    if(!isRanked)meta.push("重考（不計排名）");
+    else if(e.mode==="exam"&&e.attempts&&e.attempts.exam>1)
+      meta.push("重考不計排名，以第一次考試為準");
+    if(e.date)meta.push(e.date);
+    if(e.listening!=null)meta.push("聽力 "+e.listening+(e.listeningMax!=null?"/"+e.listeningMax:""));
+    if(e.speaking!=null)meta.push("口說 "+e.speaking+(e.speakingMax!=null?"/"+e.speakingMax:""));
+    if(e.reading!=null)meta.push("閱讀 "+e.reading+(e.readingMax!=null?"/"+e.readingMax:""));
+    if(e.writing!=null)meta.push("寫作 "+e.writing+(e.writingMax!=null?"/"+e.writingMax:""));
+    if(e.streakWeeks!=null)meta.push("連續練習 "+e.streakWeeks+" 週");
+    if(e.wrongCount!=null)meta.push("錯字 "+e.wrongCount+" 個");
+    if(e.improvement!=null)meta.push("進步 "+(e.improvement>=0?"+":"")+e.improvement+" 分");
+    var modeBadge=e.mode==="exam"?
+      '<span class="modebadge exam">週日考試</span>':
+      '<span class="modebadge practice">週六練習</span>';
+    return '<div class="rankrow'+(isRanked&&rankIdx===0?" first":"")+'">'+
+      '<div class="rankmedal" aria-label="'+(isRanked?"第 "+(rankIdx+1)+" 名":"不計排名")+'">'+
+        (isRanked?(medals[rankIdx]||(rankIdx+1)):"—")+'</div>'+
+      '<div><div class="rankname">'+esc(e.name)+modeBadge+'</div>'+
+      '<div class="rankmeta">'+esc(meta.join("・"))+'</div></div>'+
+      '<div class="rankscore"><div class="v">'+e.total+'</div><div class="l">'+
+        (isRanked?"總分 ":"重考分數・不計排名 ")+
+        starsText(typeof e.stars==="number"?e.stars:starsFor(e.total))+'</div></div></div>';
+  }
+  function groupHTML(title,list,isRanked){
+    if(!list.length)return "";
+    return '<h3 class="lbgroup">'+title+'</h3><div class="ranklist">'+
+      list.map(function(e,i){return rowHTML(e,i,isRanked)}).join("")+'</div>';
+  }
+  var examList=PUBLIC_LEADERBOARD.entries.filter(function(e){
+    return e.ranked!==false&&e.mode==="exam"}).sort(byScore);
+  var practiceList=PUBLIC_LEADERBOARD.entries.filter(function(e){
+    return e.ranked!==false&&e.mode!=="exam"}).sort(byScore);
+  var unrankedList=PUBLIC_LEADERBOARD.entries.filter(function(e){
+    return e.ranked===false}).sort(byScore);
+  var body=(examList.length||practiceList.length||unrankedList.length)?
+    groupHTML("📝 週日考試成績（第一次考試計入排名）",examList,true)+
+    groupHTML("✏️ 週六練習成績（和考試分開列，不會被考試覆蓋）",practiceList,true)+
+    groupHTML("重考（不計排名）",unrankedList,false):
     '<div class="empty">尚無上傳分數。<br>考完每個人各自按「📤 上傳分數」複製分數卡，貼到家長傳的上傳連結送出，助理約每 30 分鐘檢查、更新進這裡，大家就能看到所有人的排名。</div>';
   return '<section class="card public-lb"><h2>🌐 公開排行榜（助理更新）</h2>'+
-    '<p class="sub">每個人在自己的平板／手機考完，各自按「📤 上傳分數」複製分數卡，貼到家長另外傳的上傳表單連結送出；助理約每 30 分鐘檢查，把所有人的排名更新進這一區。大家打開公開連結，看到的是同一份排名。每人顯示該週練習／考試次數；考試以第一次成績排名，重考標明不計排名、不覆蓋第一次，刷幾次都看得到。排行榜上的名字，換瀏覽器或裝置在首頁點選同名字，就能帶回之前各週成績進度。</p>'+
+    '<p class="sub">週六練習和週日考試分開列，同一人的練習分數不會被考試分數覆蓋消失。每人顯示該週練習／考試次數；考試以第一次成績排名，重考標明不計排名、不覆蓋第一次，刷幾次都看得到。排行榜上的名字，換瀏覽器或裝置在首頁點選同名字，就能帶回之前各週成績進度。</p>'+
     '<span class="updated">🕐 更新時間：'+(PUBLIC_LEADERBOARD.updatedAt?esc(PUBLIC_LEADERBOARD.updatedAt):"尚未更新")+'・約每 30 分鐘檢查更新</span>'+
     '<div class="lb-notice"><b>不是即時同步</b>上傳後，排名不會馬上出現在這裡。助理約每 30 分鐘檢查，有新上傳就更新這一頁；更新時間以上面標示為準。</div>'+
     body+uploadButtonHTML("home")+uploadStepsHTML()+'</section>';
@@ -5578,7 +6302,7 @@ function scoreDataFromRecord(week,mode,rec){
   var scoreMode=mode==="exam-retake"?"exam":mode;
   return buildScoreData(week,scoreMode,rec.total,rec.sections,rec.wrongCount,
     rec.date,detailFromRecord(rec),rec.playerName||null,rec.stars,{
-      attempts:attemptsForWeek(week),
+      attempts:rec.attempts?normalizeAttempts(rec.attempts):attemptsForWeek(week),
       attemptNumber:cleanAttemptCount(rec.attemptNumber)||
         (mode==="exam-retake"?attemptsForWeek(week).exam:1),
       isRetake:mode==="exam-retake"||rec.isRetake===true,
@@ -5594,7 +6318,7 @@ function detailFromRecord(rec){
       writingWords:rec.writingWords,speak:rec.speakSummary||null,
       recordedCount:rec.recordedCount,writeText:rec.writeText,
       keywordDetails:rec.keywordDetails||null,answers:rec.answers||null,
-      checksCount:rec.checksCount,
+      checksCount:rec.checksCount,boostSummary:rec.boostSummary||null,
       attemptNumber:rec.attemptNumber,isRetake:rec.isRetake,ranked:rec.ranked};
 }
 function scoreDataForHistory(week,mode){
@@ -5605,7 +6329,7 @@ function scoreDataFor(source){
   if(source==="result"&&lastResult){
     var r=lastResult,sec={};
     ["listening","reading","speaking","writing"].forEach(function(k){sec[k]=r.sections[k].score});
-    return buildScoreData(r.week,r.mode,r.total,sec,r.wrongNow.length,todayStr(),{
+    return buildScoreData(r.week,r.mode,r.total,sec,r.wrongNow.length,r.date||todayStr(),{
       mcqCorrect:r.mcqs.filter(function(m){return m.ok}).length,mcqTotal:r.mcqs.length,
       spellingCorrect:r.spellingFirstOk,spellingTotal:(r.spellingDetails||[]).length,
       spellingWrong:(r.spellingDetails||[]).filter(function(d){return d.attempts>0&&d.firstCorrect===false})
@@ -5613,7 +6337,7 @@ function scoreDataFor(source){
       wrongWords:r.wrongNow,keywordsUsed:r.keywordsUsed,
       keywordsTotal:(r.keywordDetails||[]).length,writingWords:r.writingWords,
       writeText:r.writeText,keywordDetails:r.keywordDetails,
-      answers:r.mcqs.map(function(m){return m.selected}),checksCount:r.checksCount,
+      answers:r.mcqs.map(function(m){return m.selected}),checksCount:r.checksCount,boostSummary:r.boostSummary||null,
       speak:(r.speakDetails||[]).map(function(d){return {sentence:d.sentence,score:d.score,
         similarity:d.similarity,transcript:d.transcript,recorded:!!d.recorded,
         duration:d.duration,scoreSource:d.scoreSource}}),
@@ -5689,6 +6413,12 @@ function scoreCardText(d){
       lines.push("口說第"+(i+1)+"句："+parts.join("・"));
     });
   }
+  if(t&&t.boostSummary&&t.boostSummary.total)
+    lines.push((d.mode==="exam"?"上週同類型確認":"暖身複習上週")+"：答對 "+
+      t.boostSummary.correct+"/"+t.boostSummary.total+" 題（答對率 "+
+      t.boostSummary.rate+"%，不計分）"+
+      (t.boostSummary.graduated&&t.boostSummary.graduated.length?
+        "・畢業錯字："+t.boostSummary.graduated.join("、"):""));
   if(typeof d.wrongCount==="number")lines.push("錯字數："+d.wrongCount+" 個");
   if(t&&t.wrongWords&&t.wrongWords.length)
     lines.push("錯字清單："+t.wrongWords.map(function(x){
@@ -5719,9 +6449,11 @@ function scoreCardText(d){
 }
 function copyText(text,msg){
   function done(){toast(msg)}
+  function failed(){toast("自動複製失敗，請長按分數卡文字手動複製，再貼上送出。")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
-  }else{fallbackCopy(text);done();}
+    navigator.clipboard.writeText(text).then(done,function(){
+      if(fallbackCopy(text))done();else failed();});
+  }else if(fallbackCopy(text))done();else failed();
 }
 function showCopyScoreModal(source){
   pendingCopySource=source;
@@ -5811,21 +6543,32 @@ function parseScoreCard(text){
    沒有第一次成績時列為不計排名。練習不限次數，取最新練習卡，
    但已有第一次考試成績時不取代考試名次，只更新練習次數。 */
 function addLeaderboardEntry(entry){
-  var list=store.leaderboard||[];
+  /* 同一人同一週練習、考試各占一列，互不覆蓋；同一模式只占
+     一列：考試以第一次為準，重考只累計次數；練習取最新。
+     較舊週次的卡不覆蓋較新週次同模式成績。 */
+  var list=(store.leaderboard||[]).slice();
   entry.attempts=entry.attempts?normalizeAttempts(entry.attempts):null;
   entry.isRetake=entryIsRetake(entry);
   entry.ranked=!entry.isRetake;
+  entry.addedAt=Date.now();
+  var samePerson=list.filter(function(old){
+    return normalizeNameKey(old.name)===normalizeNameKey(entry.name)});
   var idx=-1;
   for(var i=0;i<list.length;i++){
     var old=list[i];
-    var samePerson=normalizeNameKey(old.name)===normalizeNameKey(entry.name);
+    if(normalizeNameKey(old.name)!==normalizeNameKey(entry.name))continue;
     var sameWeek=entry.week!=null&&old.week!=null?
       Number(old.week)===Number(entry.week):
-      (old.date||"")===(entry.date||"")&&(old.mode||"")===(entry.mode||"");
-    if(samePerson&&sameWeek){idx=i;break}
+      (old.date||"")===(entry.date||"");
+    var sameMode=(old.mode||"exam")===(entry.mode||"exam")||
+      entry.isRetake&&old.mode==="exam";
+    if(sameWeek&&sameMode){idx=i;break}
   }
-  entry.addedAt=Date.now();
   if(idx<0){
+    var newerSameMode=samePerson.some(function(old){
+      return (old.mode||"exam")===(entry.mode||"exam")&&
+        entry.week!=null&&old.week!=null&&Number(old.week)>Number(entry.week)});
+    if(newerSameMode&&!entry.isRetake)return "kept-newer";
     entry.id="lb"+Date.now()+Math.floor(Math.random()*100000);
     list.push(entry);store.leaderboard=list;saveStore();
     return entry.isRetake?"unranked-retake":"added";
@@ -5852,10 +6595,15 @@ function addLeaderboardEntry(entry){
     list[idx]=entry;store.leaderboard=list;saveStore();
     return "updated";
   }
-  if(entry.isRetake)return keepExisting("retake-kept");
+  if(entry.isRetake)return keepExisting(
+    existing.mode==="exam"&&existing.ranked!==false?"retake-kept":"unranked-retake");
   if(existing.ranked===false||entryIsRetake(existing))return replaceWithEntry();
-  if(existing.mode==="exam"&&entry.mode==="practice")
+  if(existing.mode==="exam"&&entry.mode==="exam"){
+    /* 同週第一次考試為準：較早日期的卡才是第一次 */
+    if(entry.date&&existing.date&&String(entry.date)<String(existing.date))
+      return replaceWithEntry();
     return keepExisting("kept-exam");
+  }
   return replaceWithEntry();
 }
 function sortedLeaderboard(){
@@ -5864,12 +6612,16 @@ function sortedLeaderboard(){
       ((b.listening||0)-(a.listening||0))||(a.addedAt||0)-(b.addedAt||0);
   };
   var all=(store.leaderboard||[]).slice();
-  return all.filter(function(e){return e.ranked!==false&&!entryIsRetake(e)}).sort(byScore)
+  var ranked=all.filter(function(e){return e.ranked!==false&&!entryIsRetake(e)});
+  return ranked.filter(function(e){return e.mode==="exam"}).sort(byScore)
+    .concat(ranked.filter(function(e){return e.mode!=="exam"}).sort(byScore))
     .concat(all.filter(function(e){return e.ranked===false||entryIsRetake(e)}).sort(byScore));
 }
 function leaderboardHTML(){
   var list=sortedLeaderboard();
   var rankedList=list.filter(function(e){return e.ranked!==false&&!entryIsRetake(e)});
+  var examRanked=rankedList.filter(function(e){return e.mode==="exam"});
+  var practiceRanked=rankedList.filter(function(e){return e.mode!=="exam"});
   var highlights="",rows="";
   if(list.length){
     var champ=rankedList[0];
@@ -5885,7 +6637,7 @@ function leaderboardHTML(){
     var medals=["🥇","🥈","🥉"];
     rows='<div class="ranklist">'+list.map(function(e,i){
       var isRanked=e.ranked!==false&&!entryIsRetake(e);
-      var rankIdx=rankedList.indexOf(e);
+      var rankIdx=(e.mode==="exam"?examRanked:practiceRanked).indexOf(e);
       var meta=[];
       if(e.week)meta.push("第 "+e.week+" 週"+(e.mode==="practice"?"練習":"考試"));
       if(e.attempts)meta.push(attemptsShortLabel(e.attempts));
@@ -5903,7 +6655,10 @@ function leaderboardHTML(){
       return '<div class="rankrow'+(isRanked&&rankIdx===0?" first":"")+'">'+
         '<div class="rankmedal" aria-label="'+(isRanked?"第 "+(rankIdx+1)+" 名":"不計排名")+'">'+
           (isRanked?(medals[rankIdx]||(rankIdx+1)):"—")+'</div>'+
-        '<div><div class="rankname">'+esc(e.name)+'</div><div class="rankmeta">'+esc(meta.join("・")||"手動輸入")+'</div></div>'+
+        '<div><div class="rankname">'+esc(e.name)+
+        '<span class="modebadge '+(e.mode==="exam"?"exam":"practice")+'">'+
+        (e.mode==="exam"?"週日考試":"週六練習")+'</span></div>'+
+        '<div class="rankmeta">'+esc(meta.join("・")||"手動輸入")+'</div></div>'+
         '<div class="rankscore"><div class="v">'+e.total+'</div><div class="l">'+
           (isRanked?"總分 ":"重考分數・不計排名 ")+starsText(starsFor(e.total))+'</div></div>'+
         '<button class="btn" style="min-height:48px;padding:8px 16px" data-action="lb-delete" data-id="'+escAttr(e.id)+'" aria-label="刪除 '+escAttr(e.name)+' 的紀錄">刪除</button>'+
@@ -6043,6 +6798,31 @@ function startRecording(){
         if(old&&old.url)try{URL.revokeObjectURL(old.url)}catch(e){}
         s.recordings[stepIdx]={url:URL.createObjectURL(blob),duration:duration,blob:blob,type:type};
         speakMeta(stepIdx).recStatus="success";
+        if(azureProfessionalEnabled()){
+          var azureMeta=speakMeta(stepIdx);
+          azureMeta.azureStatus="專業評測中…（"+azureUsageText()+"）";
+          var azureStep=s.steps[stepIdx];
+          requestAzurePronunciation(blob,duration,azureStep.sentence)
+            .then(function(result){
+              if(session!==s)return;
+              s.speakScores[stepIdx]=result.score;
+              azureMeta.similarity=result.score;
+              azureMeta.scoreSource="專業評測";
+              azureMeta.azureStatus="✅ 專業評測完成・"+Math.round(result.score*100)+
+                "%・"+azureUsageText();
+              delete s.selfSel[stepIdx];
+              if(view==="session")render();
+            }).catch(function(err){
+              if(session!==s)return;
+              azureMeta.azureStatus=(err&&err.message==="azure-cap")?
+                "本月專業評測已達80%上限，已自動退回免費辨識評分。":
+                "專業評測這次沒成功，已退回免費辨識／自我評分。"+azureUsageText();
+              if(view==="session")render();
+            });
+        }else if(azureUsageState().capReached){
+          speakMeta(stepIdx).azureStatus=
+            "本月專業評測已達80%上限，已自動退回免費辨識評分。";
+        }
         /* Playback recording and recognition scoring are separate
            passes (the mic feeds only one at a time); a playback take
            must NOT wipe an existing recognition score/transcript. */
@@ -6155,6 +6935,7 @@ function finalizeRecognition(s,idx,step){
   if(text){
     var sim=similarity(step.sentence,text);
     s.transcripts[idx]=text;meta.similarity=sim;meta.recognitionError="";
+    meta.scoreSource="辨識評分";
     s.speakScores[idx]=sim>=0.85?1:sim>=0.65?0.85:sim>=0.45?0.65:0.4;
     delete s.selfSel[idx];
   }else{
@@ -6236,7 +7017,7 @@ function startMic(){
 }
 function showLeaveModal(){
   $("#overlay").innerHTML='<div class="modal-back" role="dialog" aria-modal="true" aria-label="離開確認"><div class="modal">'+
-    '<h3>要離開這次'+(session.mode==="practice"?"練習":"考試")+'嗎？</h3>'+
+    '<h3>要離開這次'+(session.mode==="boost"?"加強":session.mode==="practice"?"練習":"考試")+'嗎？</h3>'+
     '<p>離開後這次作答不會保存分數，下次要從頭開始。</p>'+
     '<div class="btnrow"><button class="btn grow" data-action="cancel-modal">繼續作答</button>'+
     '<button class="btn coral grow" data-action="confirm-leave">確定離開</button></div></div></div>';
@@ -6276,13 +7057,13 @@ function showNameRequiredModal(mode){
         escAttr(n)+'">我是 '+esc(n)+'</button>';
     }).join("")+'</div>':"";
   $("#overlay").innerHTML='<div class="modal-back" role="dialog" aria-modal="true" aria-label="先選名字"><div class="modal">'+
-    '<h3>先選你的名字，才能開始'+(mode==="exam"?"考試":"練習")+'</h3>'+
+    '<h3>先選你的名字，才能開始'+(mode==="exam"?"考試":mode==="boost"?"加強上週":"練習")+'</h3>'+
     '<p>成績會依名字保存。還沒選名字就開始，成績會存成無名紀錄，之後可能找不到。'+
     '選好名字後會記住，下次打開自動載入，不用每次再打。</p>'+picks+
     '<div class="namefield" style="margin-top:16px"><label for="requiredName">或輸入其他名字</label>'+
     '<input id="requiredName" type="text" maxlength="20" placeholder="例如：小安 或 Amy" autocomplete="off" enterkeyhint="done"></div>'+
     '<div class="btnrow"><button type="button" class="btn primary grow" data-action="name-required-confirm">確認名字，開始'+
-      (mode==="exam"?"考試":"練習")+'</button></div>'+
+      (mode==="exam"?"考試":mode==="boost"?"加強上週":"練習")+'</button></div>'+
     '<div class="btnrow"><button type="button" class="btn grow" data-action="cancel-modal">先不要</button></div>'+
     '</div></div>';
   var inp=$("#requiredName");if(inp&&!known.length)inp.focus();
@@ -6327,7 +7108,7 @@ function proceedStart(mode,skipRecovery){
   /* 已有第一次考試紀錄才跳重考確認；查無第一次紀錄時補考
      算第一次，直接開始，不擋、不標重考。 */
   if(mode==="exam"&&weekRec(store.selectedWeek).exam)showRetakeModal();
-  else startSession(mode);
+  else startSession(mode); /* boost 也走這裡：startSession 依最近一週組題 */
 }
 function requestStart(mode){
   var typed=(($("#playerName")||{}).value||"").trim();
@@ -6445,7 +7226,14 @@ document.addEventListener("click",function(ev){
   }
   else if(action==="warm-got"){
     var word=el.getAttribute("data-word");
-    if(store.wrongWords[word]){delete store.wrongWords[word];saveStore();toast("「"+word+"」已從錯字本移除，繼續保持！");render();}
+    var entry=store.wrongWords[word];
+    if(entry){
+      var graduated=applyWrongWordResult(word,entry.zh,true,entry.week,entry.source);
+      saveStore();
+      toast(graduated?"🎓「"+word+"」連續答對兩次，已從錯字本畢業！":
+        "「"+word+"」連續答對 1／2 次，再答對一次就畢業。");
+      render();
+    }
   }
   else if(action==="leave"){showLeaveModal()}
   else if(action==="cancel-modal"){$("#overlay").innerHTML=""}
@@ -6457,10 +7245,13 @@ document.addEventListener("click",function(ev){
   }
   else if(action==="play-audio"){
     var s=session,step=s.steps[s.idx];
-    if(s.mode==="exam"&&s.plays>=3){toast("考試每題最多聽 3 次，試著用剛才聽到的線索選答案。");return}
-    s.plays++;speakDialogue(step.q[1],s.mode==="exam"?RATE_LISTEN_EXAM:RATE_LISTEN_PRACTICE);
+    if(!s.playsByIdx)s.playsByIdx={};
+    var playsHere=s.playsByIdx[s.idx]||0;
+    if(s.mode==="exam"&&playsHere>=3){toast("考試每題最多聽 3 次，試著用剛才聽到的線索選答案。");return}
+    playsHere++;s.playsByIdx[s.idx]=playsHere;s.plays=playsHere;
+    speakDialogue(step.q[1],s.mode==="exam"?RATE_LISTEN_EXAM:RATE_LISTEN_PRACTICE);
     var hint=el.closest(".qcard").querySelector(".listenbox .hint");
-    if(hint)hint.textContent="點大按鈕聽標準美式對話／廣播（慢速），再選答案（"+(s.mode==="exam"?"考試最多聽 3 次，已聽 "+s.plays+" 次":"可重播，已聽 "+s.plays+" 次")+"）";
+    if(hint)hint.textContent="點大按鈕聽標準美式對話／廣播（慢速），再選答案（"+(s.mode==="exam"?"考試最多聽 3 次，已聽 "+playsHere+" 次":"可重播，已聽 "+playsHere+" 次")+"）";
   }
   else if(action==="opt-select"){
     if(session.confirmed)return;
@@ -6468,15 +7259,17 @@ document.addEventListener("click",function(ev){
   }
   else if(action==="confirm-answer"){
     var s2=session;
+    if(s2.selected===null||s2.confirmed){toast("先選一個答案，再按確認。");return}
     s2.answers[s2.idx]={selected:s2.selected};
     s2.confirmed=true;render();
     var fb=$(".feedback");if(fb)fb.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
   else if(action==="exam-next"){
     var s3=session;
+    if(s3.selected===null){toast("先選一個答案，再下一題。");return}
     s3.answers[s3.idx]={selected:s3.selected};
     if(s3.idx>=s3.steps.length-1){finishSession(false);return}
-    s3.idx++;s3.plays=0;s3.confirmed=false;
+    s3.idx++;s3.plays=(s3.playsByIdx&&s3.playsByIdx[s3.idx])||0;s3.confirmed=false;
     var prevAns=s3.answers[s3.idx];
     s3.selected=prevAns?prevAns.selected:null;
     render();
@@ -6484,7 +7277,7 @@ document.addEventListener("click",function(ev){
   else if(action==="prev-step"){
     var s4=session;
     if(s4.selected!==null)s4.answers[s4.idx]={selected:s4.selected};
-    s4.idx--;s4.plays=0;
+    s4.idx--;s4.plays=(s4.playsByIdx&&s4.playsByIdx[s4.idx])||0;
     var pa=s4.answers[s4.idx];s4.selected=pa?pa.selected:null;
     render();
   }
@@ -6492,9 +7285,19 @@ document.addEventListener("click",function(ev){
     var s5=session,curStep=s5.steps[s5.idx];
     if(s5.recording||s5.recognizing||s5.recPending){toast("先停止錄音／等辨識完成，再下一步。");return}
     if(curStep.kind==="spelling"&&!spellingState(s5.idx).done){toast("先完成這一題拼字，再下一步。");return}
+    if(curStep.kind==="speak"&&typeof s5.speakScores[s5.idx]!=="number"){
+      toast("先辨識評分或自我評分，再下一步。");return}
+    if(curStep.kind==="mcq"&&(s5.mode==="practice"||s5.mode==="boost")&&!s5.confirmed){
+      toast("先按確認答案，看完講解再下一步。");return}
     stopSpeaking();stopOwnAudio();
     if(s5.idx>=s5.steps.length-1){finishSession(false);return}
-    s5.idx++;s5.plays=0;s5.selected=null;s5.confirmed=false;
+    var leavingWarmup=curStep.boostWarmup&&!s5.steps[s5.idx+1].boostWarmup;
+    s5.idx++;s5.plays=(s5.playsByIdx&&s5.playsByIdx[s5.idx])||0;
+    s5.selected=null;s5.confirmed=false;
+    if(leavingWarmup){
+      boostState().warmupDone[String(s5.week)]=true;saveStore();
+      toast("暖身複習完成，現在開始本週新題！");
+    }
     render();
     if(s5.steps[s5.idx].kind==="spelling"){
       var inp=$("#spellInput");if(inp)inp.focus();
@@ -6504,6 +7307,7 @@ document.addEventListener("click",function(ev){
   else if(action==="self-score"){
     var s6=session,val=parseFloat(el.getAttribute("data-val"));
     s6.selfSel[s6.idx]=val;s6.speakScores[s6.idx]=val;
+    speakMeta(s6.idx).scoreSource="自我評分";
     if(!s6.transcripts[s6.idx])s6.transcripts[s6.idx]="（自我評分）";
     render();
   }
@@ -6516,13 +7320,15 @@ document.addEventListener("click",function(ev){
     var ta2=$("#writebox");if(ta2)ta2.value=session.writeText;}
   else if(action==="submit-write"){
     var wc=wordCount(session.writeText);
-    if(wc===0){toast("先寫一點內容再交卷，哪怕三句也好。");return}
-    if(wc<15){toast("再多寫一點，至少 15 字，寫作分數才拿得到。");return}
     var wstep=session.steps[session.idx];
+    var minWords=wstep.data.miniWords||15;
+    if(wc===0){toast("先寫一點內容再交卷，哪怕三句也好。");return}
+    if(wc<minWords){toast("再多寫一點，至少 "+minWords+" 字。");return}
     var kwN=keywordUsage(wstep.data.keywords,session.writeText).filter(Boolean).length;
-    if(kwN<3&&!session.kwWarned){
+    var kwNeed=wstep.data.miniWords?2:3;
+    if(kwN<kwNeed&&!session.kwWarned){
       session.kwWarned=true;
-      toast("關鍵字只實際用上 "+kwN+" 個，至少 3 個分數比較好。回去補，或再按一次交卷。");
+      toast("關鍵字只實際用上 "+kwN+" 個，至少 "+kwNeed+" 個比較好。回去補，或再按一次交卷。");
       return;
     }
     finishSession(false);
@@ -6575,7 +7381,9 @@ document.addEventListener("click",function(ev){
     else if(addResults.indexOf("unranked-retake")>=0)
       toast("這是重考分數卡，已列為不計排名；請再貼該週第一次考試分數卡才會進名次。");
     else if(addResults.indexOf("kept-exam")>=0)
-      toast("練習次數已更新；排行榜仍以該週第一次考試成績為準。");
+      toast("次數已更新；排行榜仍以該週第一次考試成績為準，練習成績另外保留。");
+    else if(addResults.indexOf("kept-newer")>=0)
+      toast("這是較舊週次的分數卡，排行榜保留較新週次成績，沒有覆蓋。");
     else
       toast(entries.length>1?"已加入 "+entries.length+" 張分數卡，排行榜重新排名！":entries[0].name+" 已加入／更新排行榜！");
     render();
@@ -6612,16 +7420,20 @@ document.addEventListener("click",function(ev){
   else if(action==="copy-report"){
     var text=reportText();
     function done(){toast("報告已複製，可以貼給家長或助理追蹤。")}
+    function copyFailed(){toast("自動複製失敗，請長按報告文字手動複製。")}
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
-    }else{fallbackCopy(text);done();}
+      navigator.clipboard.writeText(text).then(done,function(){
+        if(fallbackCopy(text))done();else copyFailed();});
+    }else if(fallbackCopy(text))done();else copyFailed();
   }
 });
 function fallbackCopy(text){
   var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy")}catch(e){}
+  document.body.appendChild(ta);ta.focus();ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy")}catch(e){ok=false}
   ta.remove();
+  return ok;
 }
 document.addEventListener("input",function(ev){
   if(ev.target.id==="speechRateRange"){updateSpeechRateUI(ev.target)}
@@ -6637,7 +7449,10 @@ document.addEventListener("input",function(ev){
     session.writeText=ev.target.value;session.kwWarned=false;
     var wc=wordCount(session.writeText);
     var counter=$(".wordcount");
-    if(counter)counter.textContent="目前 "+wc+" 字／目標 "+(session.mode==="exam"?"60–90":"50–80")+" 字";
+      var curWriteStep=session.steps[session.idx];
+      if(counter)counter.textContent="目前 "+wc+" 字／目標 "+
+        (curWriteStep&&curWriteStep.data&&curWriteStep.data.miniWords?"30–50":
+         session.mode==="exam"?"60–90":"50–80")+" 字";
     var exBtn=document.querySelector('[data-action="write-example"]');
     if(exBtn&&wc>=15){exBtn.disabled=false;exBtn.textContent="寫完看範例答案";}
     var wstep=session.steps[session.idx];
